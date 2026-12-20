@@ -535,11 +535,7 @@
             <ellipse id="swellRim" cx="0" cy="0" rx="0" ry="0" fill="none" stroke="#bae6fd" stroke-width="1.5" opacity="0"/>
             <ellipse id="bruiseBlob" cx="0" cy="0" rx="0" ry="0" fill="url(#bruiseG)" opacity="0"/>
             <ellipse id="bruiseCore" cx="0" cy="0" rx="0" ry="0" fill="url(#bruiseCoreG)" opacity="0"/>
-            <g id="tearMarks" opacity="0">
-              <path d="M-9 -6 L-3 -1 L-8 3 L0 1" fill="none" stroke="#ff9d9d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 6 L6 2 L11 4" fill="none" stroke="#ffc9c9" stroke-width="1.5" stroke-linecap="round"/>
-            </g>
-            <g id="tensionArrows"></g>
+
             <circle class="pring" r="0" cx="0" cy="0" fill="none" stroke="#fda4af" stroke-width="1.6" opacity="0"/>
             <circle class="pring" r="0" cx="0" cy="0" fill="none" stroke="#fda4af" stroke-width="1.2" opacity="0"/>
             <circle id="painDot" r="3" cx="0" cy="0" fill="#fecdd3" opacity="0"/>
@@ -1190,7 +1186,7 @@ function buildControls(){
 /* ============================================================
    7. 해부 모션 요소 + 3D 틸트
 ============================================================ */
-let swellHalo, swellRim, bruiseBlob, bruiseCore, coolGlow, heatGlow, tearMarks, painRings = [], painDot, tensionArrows = [], fibers = [];
+let swellHalo, swellRim, bruiseBlob, bruiseCore, coolGlow, heatGlow, painRings = [], painDot, fibers = [];
 let ovl, laySkin, layBone, layLig;
 const anatStage = $('#anatStage'), anatSvg = $('#anatSvg'), tiltHint = $('#tiltHint');
 const tilt = { x: 0, y: 0, tx: 0, ty: 0, drag: false, sx: 0, sy: 0, bx: 0, by: 0 };
@@ -1198,11 +1194,7 @@ const tilt = { x: 0, y: 0, tx: 0, ty: 0, drag: false, sx: 0, sy: 0, bx: 0, by: 0
 function buildAnatomy(){
   swellHalo = $('#swellHalo'); swellRim = $('#swellRim'); bruiseBlob = $('#bruiseBlob'); bruiseCore = $('#bruiseCore');
   coolGlow = $('#coolGlow'); heatGlow = $('#heatGlow');
-  tearMarks = $('#tearMarks'); painRings = $$('.pring'); painDot = $('#painDot'); ovl = $('#ovl');
-  const g = $('#tensionArrows');
-  for (let i = 0; i < 4; i++){
-    tensionArrows.push(svgEl('path', { d: 'M-4 -5 L5 0 L-5 5', fill: 'none', stroke: '#e2e8f0', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, g));
-  }
+  painRings = $$('.pring'); painDot = $('#painDot'); ovl = $('#ovl');
   initTilt();
 }
 
@@ -1328,23 +1320,7 @@ function updateAnatomy(t){
     if (bzm) bzm.setAttribute('stop-color', c[1]);
   }
 
-  // 5) 파열 표시 + 인장 화살표 + 결
-  const tearBase = (p.damage / 100) * (1 - cur.heal / 100);
-  const pulse = .6 + .4 * Math.sin(t * 6);
-  tearMarks.setAttribute('transform', 'translate(' + p.tear[0] + ' ' + p.tear[1] + ') scale(' + (.8 + tn * .5).toFixed(3) + ')');
-  tearMarks.setAttribute('opacity', clamp(tearBase * pulse * 1.1, 0, .6).toFixed(2));
-
-  const mx = p.band[0], my = p.band[1], dx = p.band[2], dy = p.band[3], blen = p.band[4];
-  const ang = Math.atan2(dy, dx) * 180 / Math.PI;
-  for (let i = 0; i < tensionArrows.length; i++){
-    const el = tensionArrows[i], side = i < 2 ? -1 : 1, idx = i % 2;
-    const frac = ((t * .55 + idx * .5) % 1 + 1) % 1;
-    const dist = (.12 + frac * .88) * (blen / 2);
-    const x = mx + dx * dist * side, y = my + dy * dist * side;
-    el.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (side === 1 ? ang : ang + 180).toFixed(1) + ')');
-    el.setAttribute('opacity', (Math.sin(Math.PI * frac) * (.15 + tn * .6)).toFixed(2));
-  }
-
+  // 5) 결
   const fo = -((t * 7) % 7);
   for (let i = 0; i < fibers.length; i++){
     fibers[i].setAttribute('stroke-dashoffset', fo.toFixed(2));
