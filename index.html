@@ -333,6 +333,58 @@
   .sci-flow .ar{color:#4b6b8c}
   .sci-foot{margin:clamp(7px,1vh,9px) 0 0;font-size:clamp(9.4px,1.26vh,11px);color:#8ea5be;line-height:1.5;word-break:keep-all}
 
+  /* ---- 과학 원리 탭 · 생활 Q&A ---- */
+  #mSci .mbox{max-height:min(96dvh,760px)}
+  .sci-tabs{display:flex;gap:5px;margin:0 0 clamp(7px,1.1vh,10px);padding:3px;border:1px solid #1f3550;border-radius:12px;background:#0a1422}
+  .sci-tab{flex:1 1 0;min-width:0;min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:9px;background:transparent;color:#93aac3;font-weight:700;font-size:clamp(11px,1.5vh,12.8px);letter-spacing:-.01em;cursor:pointer;white-space:nowrap;padding:4px 8px;transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
+  .sci-tab:hover{color:#d4e6f7}
+  .sci-tab:active{transform:scale(.98)}
+  .sci-tab[aria-selected="true"]{background:linear-gradient(180deg,#123a5e,#0c243c);color:#f2f9ff;border-color:#2f74a8;box-shadow:inset 0 0 0 1px rgba(56,189,248,.28),0 2px 10px rgba(14,165,233,.14)}
+  .sci-pane[hidden]{display:none}
+
+  .qa-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 clamp(5px,.8vh,8px);min-width:0}
+  .qa-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #2a5a7c;border-radius:999px;background:linear-gradient(180deg,#10283f,#0b1b2e);color:#d5ecff;font-weight:700;font-size:clamp(10.2px,1.36vh,11.8px);padding:4px 10px;line-height:1.25;cursor:pointer;white-space:nowrap}
+  .qa-chip .qn{font-family:'Jua',sans-serif;font-weight:400;color:#7dd3fc;font-size:1.08em}
+  .qa-chip[aria-pressed="true"]{border-color:#38bdf8;background:linear-gradient(180deg,#14456d,#0d2a45);color:#f2faff;box-shadow:inset 0 0 0 1px rgba(56,189,248,.3),0 0 10px rgba(14,165,233,.18)}
+  .qa-chip:active{transform:scale(.97)}
+  .qa-more{font-size:clamp(9.4px,1.24vh,10.8px);font-weight:600;color:#6d89a6;border:1px dashed #274764;border-radius:999px;padding:4px 9px;line-height:1.25;white-space:nowrap}
+  .qa-q{margin:0 0 clamp(5px,.9vh,8px);font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(13px,1.9vh,15.6px);line-height:1.3;color:#f0f7ff;letter-spacing:-.01em;word-break:keep-all}
+  .qa-q span{color:#fda4af}
+
+  .bruise-grid{display:grid;grid-template-columns:1fr;gap:clamp(6px,.9vh,8px);min-width:0}
+  @media (min-width:620px){.bruise-grid{grid-template-columns:1fr 1fr}}
+  .bruise-card{min-width:0;border:1px solid #21405f;border-radius:12px;background:linear-gradient(180deg,#0c1a2d,#081220);overflow:hidden}
+  .bruise-card.thin{border-color:#5b2632}
+  .bruise-card .bc-h{display:flex;align-items:center;gap:6px;min-width:0;padding:5px 9px 4px;font-size:clamp(10.4px,1.4vh,12.2px);font-weight:800;letter-spacing:-.01em;color:#dbeafe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bruise-card .bc-h .bc-no{flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-family:'Jua',sans-serif;font-weight:400;font-size:11px;line-height:1;color:#06121d;background:#5eead4}
+  .bruise-card.thin .bc-h .bc-no{background:#fb7185}
+  .bruise-card.good .bc-h b{color:#a7f3d0}
+  .bruise-card.thin .bc-h b{color:#fecdd3}
+  .bq-svg{display:block;width:100%;height:auto}
+  .bq-lbl{font-family:'Pretendard',sans-serif;font-size:10.6px;font-weight:700;fill:#e8f1fb;paint-order:stroke;stroke:#071120;stroke-width:3;stroke-linejoin:round;letter-spacing:-.01em}
+  .bq-lbl.epi{fill:#fcd9bd}.bq-lbl.col{fill:#ffe7c4}.bq-lbl.fat{fill:#fde68a}.bq-lbl.ves{fill:#fbcfe8}.bq-lbl.rbc{fill:#fecaca}
+  .bq-fx{font-family:'Jua',sans-serif;font-size:17px;fill:#fde68a;paint-order:stroke;stroke:#4a2106;stroke-width:3.6;stroke-linejoin:round;letter-spacing:.02em}
+  .bq-badge{font-family:'Pretendard',sans-serif;font-size:10.8px;font-weight:800;paint-order:stroke;stroke:#06101c;stroke-width:2.4;stroke-linejoin:round;letter-spacing:-.01em}
+  .bq-call{font-family:'Pretendard',sans-serif;font-size:10.8px;font-weight:800;fill:#fecdd3;paint-order:stroke;stroke:#071120;stroke-width:3;stroke-linejoin:round;letter-spacing:-.01em}
+  .bq-call.hot{fill:#fda4af}
+  .bq-flow{animation:bqFlow 2.4s linear infinite}
+  .bq-flow.slow{animation-duration:3.4s}
+  @keyframes bqFlow{to{stroke-dashoffset:-58}}
+
+  .qa-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:clamp(6px,1vh,9px) 0 clamp(6px,1vh,9px)}
+  .qa-replay{display:inline-flex;align-items:center;gap:6px;min-height:36px;border:1px solid #2f74a8;border-radius:999px;background:linear-gradient(180deg,#123a5e,#0c243c);color:#e6f6ff;font-weight:800;font-size:clamp(10.8px,1.46vh,12.6px);letter-spacing:-.01em;padding:6px 14px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(56,189,248,.2),0 2px 10px rgba(14,165,233,.14)}
+  .qa-replay .rp{color:#7dd3fc;font-size:.86em}
+  .qa-replay:hover{background:linear-gradient(180deg,#16456e,#0d2a45);border-color:#59a8d8}
+  .qa-replay:active{transform:scale(.97)}
+  .qa-hint{font-size:clamp(9.2px,1.24vh,10.6px);color:#7e93ad;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .qa-points{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4px,.7vh,6px)}
+  .qa-points li{display:flex;gap:8px;align-items:flex-start;border:1px solid #1f3550;border-radius:10px;background:#0c1827;padding:clamp(6px,.9vh,9px) clamp(8px,1vw,11px);font-size:clamp(10.2px,1.4vh,12.2px);line-height:1.5;color:#c6d7e8;word-break:keep-all}
+  .qa-points .qno{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#12283f;border:1px solid #2f6a8f;color:#7dd3fc;display:grid;place-items:center;font-family:'Jua',sans-serif;font-size:11.5px;line-height:1;margin-top:1px}
+  .qa-points li:nth-child(2) .qno{background:#2a1420;border-color:#7a3548;color:#fda4af}
+  .qa-points p{margin:0}
+  .qa-points b{color:#f2f9ff;font-weight:800}
+  .qa-foot{margin:clamp(6px,.9vh,8px) 0 0;font-size:clamp(9.4px,1.26vh,11px);color:#8ea5be;line-height:1.5;word-break:keep-all}
+
   /* ---- 과학 원리 말풍선 + 누를 수 있는 라벨 ---- */
   .panel-h .phl{display:flex;align-items:center;gap:8px;min-width:0}
   .vhint{font-size:clamp(8.6px,1.14vh,10.2px);font-weight:700;color:#7dd3fc;white-space:nowrap;letter-spacing:-.01em;border:1px solid rgba(56,189,248,.34);background:rgba(56,189,248,.10);border-radius:999px;padding:1px 7px;line-height:1.25}
@@ -816,15 +868,234 @@
 <div class="modal" id="mSci" role="dialog" aria-modal="true" aria-labelledby="sciTitle">
   <div class="mbox">
     <div class="mhead"><span class="mtitle" id="sciTitle">🔬 과학 원리 — 다친 뒤 몸속 4단계</span><button class="mx" type="button" data-close aria-label="닫기">✕</button></div>
-    <p class="sci-lead">다친 부위에서 <b>0~2h → 6~48h → 48h+</b> 동안 혈관·백혈구·림프관이 실제로 하는 일을 순서대로 담았습니다.</p>
-    <div class="sci-grid">
-      <div class="sci-card" data-k="0"><span class="no">1</span><span class="tm">0~2h</span><h4>아드레날린 착시</h4><p>교감신경이 혈관을 조여 출혈을 줄이고 <b>통증을 가려요</b>. “괜찮네?” 싶지만 출혈과 염증은 이미 시작 — 가장 취약한 때예요. 얼음찜질·압박·거상으로 새는 양을 줄이세요.</p></div>
-      <div class="sci-card" data-k="1"><span class="no">2</span><span class="tm">6~48h</span><h4>혈장(부기)·적혈구(멍) 누출</h4><p>염증 물질로 혈관이 늘어나 틈이 벌어져요. 노란 <b>혈장</b>이 제일 먼저 새어 나와 붓고(부기 정점), <b>적혈구</b>가 새어 나와 살 속에 고이면 검붉은 멍이 돼요. 이때 온찜질은 붓기를 키워요.</p></div>
-      <div class="sci-card" data-k="2"><span class="no">3</span><span class="tm">6~48h · 회복 초기</span><h4>백혈구 유출·청소 (재유입 X)</h4><p>백혈구는 혈관 벽 틈을 아메바처럼 비집고 나와(<b>백혈구 유주</b>) 터진 적혈구와 세포 찌꺼기를 <b>식균(청소)</b>해요. <b>다시 혈관으로 돌아가지 않고</b>, 임무를 마치면 분해되거나 림프관으로 빠져요.</p></div>
-      <div class="sci-card" data-k="3"><span class="no">4</span><span class="tm">48h+</span><h4>림프관 배출·조직 복구</h4><p>간질에 고인 과잉 혈장과 청소 찌꺼기는 <b>림프관</b>이 회수해 심장 쪽으로 돌려보내요. 거상·압박·회복기 온찜질이 이 배출을 도와요. 멍은 자주→황갈색으로 옅어지며 사라져요.</p></div>
+    <div class="sci-tabs" role="tablist" aria-label="과학 원리 보기">
+      <button class="sci-tab" type="button" id="sciTabSteps" role="tab" aria-selected="true" aria-controls="sciPaneSteps">🔬 몸속 4단계</button>
+      <button class="sci-tab" type="button" id="sciTabQa" role="tab" aria-selected="false" aria-controls="sciPaneQa">💡 생활 Q&A</button>
     </div>
-    <div class="sci-flow"><b>0~2h</b> 착시 <span class="ar">→</span> <b>6~48h</b> 누출 <span class="ar">→</span> <b>백혈구</b> 청소 <span class="ar">→</span> <b>48h+</b> 림프관 배출·복구</div>
-    <p class="sci-foot">※ 그림과 시간대는 이해를 돕는 일반적인 흐름이며, 실제 회복 속도와 증상은 손상 정도·부위에 따라 다릅니다.</p>
+
+    <div class="sci-pane" id="sciPaneSteps" role="tabpanel" aria-labelledby="sciTabSteps">
+      <p class="sci-lead">다친 부위에서 <b>0~2h → 6~48h → 48h+</b> 동안 혈관·백혈구·림프관이 실제로 하는 일을 순서대로 담았습니다.</p>
+      <div class="sci-grid">
+        <div class="sci-card" data-k="0"><span class="no">1</span><span class="tm">0~2h</span><h4>아드레날린 착시</h4><p>교감신경이 혈관을 조여 출혈을 줄이고 <b>통증을 가려요</b>. “괜찮네?” 싶지만 출혈과 염증은 이미 시작 — 가장 취약한 때예요. 얼음찜질·압박·거상으로 새는 양을 줄이세요.</p></div>
+        <div class="sci-card" data-k="1"><span class="no">2</span><span class="tm">6~48h</span><h4>혈장(부기)·적혈구(멍) 누출</h4><p>염증 물질로 혈관이 늘어나 틈이 벌어져요. 노란 <b>혈장</b>이 제일 먼저 새어 나와 붓고(부기 정점), <b>적혈구</b>가 새어 나와 살 속에 고이면 검붉은 멍이 돼요. 이때 온찜질은 붓기를 키워요.</p></div>
+        <div class="sci-card" data-k="2"><span class="no">3</span><span class="tm">6~48h · 회복 초기</span><h4>백혈구 유출·청소 (재유입 X)</h4><p>백혈구는 혈관 벽 틈을 아메바처럼 비집고 나와(<b>백혈구 유주</b>) 터진 적혈구와 세포 찌꺼기를 <b>식균(청소)</b>해요. <b>다시 혈관으로 돌아가지 않고</b>, 임무를 마치면 분해되거나 림프관으로 빠져요.</p></div>
+        <div class="sci-card" data-k="3"><span class="no">4</span><span class="tm">48h+</span><h4>림프관 배출·조직 복구</h4><p>간질에 고인 과잉 혈장과 청소 찌꺼기는 <b>림프관</b>이 회수해 심장 쪽으로 돌려보내요. 거상·압박·회복기 온찜질이 이 배출을 도와요. 멍은 자주→황갈색으로 옅어지며 사라져요.</p></div>
+      </div>
+      <div class="sci-flow"><b>0~2h</b> 착시 <span class="ar">→</span> <b>6~48h</b> 누출 <span class="ar">→</span> <b>백혈구</b> 청소 <span class="ar">→</span> <b>48h+</b> 림프관 배출·복구</div>
+      <p class="sci-foot">※ 그림과 시간대는 이해를 돕는 일반적인 흐름이며, 실제 회복 속도와 증상은 손상 정도·부위에 따라 다릅니다.</p>
+    </div>
+
+    <div class="sci-pane" id="sciPaneQa" role="tabpanel" aria-labelledby="sciTabQa" hidden>
+      <div class="qa-chips" role="group" aria-label="생활 Q&A 주제">
+        <button class="qa-chip" type="button" id="qaChipBruise" aria-pressed="true"><span class="qn">①</span>멍 잘 드는 이유</button>
+        <span class="qa-more" aria-hidden="true">＋ 다음 주제</span>
+      </div>
+      <h4 class="qa-q">왜 누구는 살짝만 부딪혀도 <span>멍이 잘 들까?</span></h4>
+
+      <div class="bruise-grid">
+        <div class="bruise-card good">
+          <div class="bc-h"><span class="bc-no">1</span><b>튼튼한 쿠션 · 두꺼운 피부</b></div>
+          <svg class="bq-svg" id="bruiseSvgGood" viewBox="0 0 360 212" preserveAspectRatio="xMidYMid meet" role="img" aria-label="튼튼한 쿠션 단면 모식도. 도톰한 표피, 촘촘한 콜라겐 섬유 쿠션, 탄탄한 피하지방 세포층, 벽이 두꺼운 모세혈관. 위에서 충격이 내려와도 쿠션이 눌렸다 튕겨내 적혈구가 새어 나오지 않고 피부 겉면이 깨끗하다">
+            <defs>
+              <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1e35"/><stop offset="1" stop-color="#071120"/></linearGradient>
+              <radialGradient id="gVig" cx=".5" cy=".34" r=".78"><stop offset="0" stop-color="#2a5d86" stop-opacity=".30"/><stop offset="1" stop-color="#071120" stop-opacity="0"/></radialGradient>
+              <linearGradient id="gDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1826"/><stop offset="1" stop-color="#0f0a13"/></linearGradient>
+              <linearGradient id="gEpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0de"/><stop offset=".32" stop-color="#f7c2a1"/><stop offset=".7" stop-color="#e39b79"/><stop offset="1" stop-color="#c67b5d"/></linearGradient>
+              <linearGradient id="gDerm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55293c"/><stop offset=".5" stop-color="#3f1f30"/><stop offset="1" stop-color="#2b1422"/></linearGradient>
+              <linearGradient id="gFatBed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#402a39"/><stop offset="1" stop-color="#231621"/></linearGradient>
+              <linearGradient id="gCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9d0"/><stop offset=".5" stop-color="#ffd9b3"/><stop offset="1" stop-color="#f0ac80"/></linearGradient>
+              <radialGradient id="gAdipo" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff8db"/><stop offset=".32" stop-color="#fbd97e"/><stop offset=".68" stop-color="#e2a43c"/><stop offset="1" stop-color="#7f4a13"/></radialGradient>
+              <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe4ef"/><stop offset=".42" stop-color="#f472b6"/><stop offset="1" stop-color="#9d174d"/></linearGradient>
+              <linearGradient id="gLumen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30060e"/><stop offset=".45" stop-color="#641627"/><stop offset="1" stop-color="#30060e"/></linearGradient>
+              <radialGradient id="gRbc" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#8f1414"/><stop offset=".42" stop-color="#dc2f2f"/><stop offset=".78" stop-color="#f87171"/><stop offset="1" stop-color="#a51a1a"/></radialGradient>
+              <linearGradient id="gImpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#e8f3ff"/><stop offset=".68" stop-color="#9db8d3"/><stop offset="1" stop-color="#557494"/></linearGradient>
+              <radialGradient id="gImpGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde68a" stop-opacity=".6"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+              <radialGradient id="gFlash" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fef3c7" stop-opacity=".7"/><stop offset=".5" stop-color="#fbbf24" stop-opacity=".35"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+              <filter id="gSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter>
+              <clipPath id="gStageClip"><rect x="0" y="0" width="360" height="212" rx="12"/></clipPath>
+              <clipPath id="gDermClip"><path d="M8 82 C56 76 122 75 180 78 C238 75 304 76 352 82 L352 132 C304 126 238 125 180 128 C122 125 56 126 8 132 Z"/></clipPath>
+              <clipPath id="gFatClip"><path d="M8 132 C56 126 122 125 180 128 C238 125 304 126 352 132 L352 176 C304 170 238 169 180 172 C122 169 56 170 8 176 Z"/></clipPath>
+              <clipPath id="gOuterClip"><rect x="10" y="172.5" width="340" height="23" rx="11.5"/></clipPath>
+              <clipPath id="gLumenClip"><rect x="14.6" y="177.4" width="330.8" height="13.6" rx="6.8"/></clipPath>
+            </defs>
+            <g clip-path="url(#gStageClip)">
+              <rect width="360" height="212" fill="url(#gBg)"/>
+              <rect width="360" height="212" fill="url(#gVig)"/>
+              <path d="M8 60 C56 54 122 53 180 56 C238 53 304 54 352 60 L352 198 Q352 202 348 202 L12 202 Q8 202 8 198 Z" fill="url(#gDeep)"/>
+              <g id="gFatG">
+                <path d="M8 132 C56 126 122 125 180 128 C238 125 304 126 352 132 L352 176 C304 170 238 169 180 172 C122 169 56 170 8 176 Z" fill="url(#gFatBed)"/>
+                <g clip-path="url(#gFatClip)" id="gFatCells"></g>
+              </g>
+              <g id="gDermG">
+                <path d="M8 82 C56 76 122 75 180 78 C238 75 304 76 352 82 L352 132 C304 126 238 125 180 128 C122 125 56 126 8 132 Z" fill="url(#gDerm)"/>
+                <g clip-path="url(#gDermClip)" id="gCollagenG"></g>
+              </g>
+              <g id="gEpiG">
+                <path d="M8 60 C56 54 122 53 180 56 C238 53 304 54 352 60 L352 82 C304 76 238 75 180 78 C122 75 56 76 8 82 Z" fill="url(#gEpi)" stroke="#ffe1c8" stroke-width=".9"/>
+                <path d="M8 60 C56 54 122 53 180 56 C238 53 304 54 352 60" fill="none" stroke="#fff7ee" stroke-width="1.9" opacity=".85" stroke-linecap="round"/>
+                <path d="M8 65.5 C56 59.5 122 58.5 180 61.5 C238 58.5 304 59.5 352 65.5" fill="none" stroke="#ffe6d0" stroke-width=".85" opacity=".55"/>
+                <path d="M8 73 C56 67 122 66 180 69 C238 66 304 67 352 73" fill="none" stroke="#cf8466" stroke-width=".8" opacity=".6" stroke-dasharray="2.4 2.2"/>
+                <path d="M8 82 C56 76 122 75 180 78 C238 75 304 76 352 82" fill="none" stroke="#ffd5b5" stroke-width=".9" opacity=".5"/>
+                <path d="M84 59.6 q3 1.8 6 0 M262 59 q3 1.8 6 0" fill="none" stroke="#b96f55" stroke-width=".9" opacity=".55" stroke-linecap="round"/>
+              </g>
+              <g id="gVesselG">
+                <rect x="10" y="172.5" width="340" height="23" rx="11.5" fill="none" stroke="#f472b6" stroke-width="5" opacity=".14" filter="url(#gSoft)"/>
+                <rect x="10" y="172.5" width="340" height="23" rx="11.5" fill="url(#gWall)" stroke="#fbcfe8" stroke-width=".8" stroke-opacity=".65"/>
+                <rect x="14.6" y="177.4" width="330.8" height="13.6" rx="6.8" fill="url(#gLumen)"/>
+                <g clip-path="url(#gOuterClip)" id="gWallCells"></g>
+                <g clip-path="url(#gLumenClip)">
+                  <path class="bq-flow" d="M10 182.6 C90 180.8 150 185 220 182.8 C270 181.2 310 184.4 352 182.6" fill="none" stroke="#fecaca" stroke-width="1" opacity=".28" stroke-dasharray="4 10" stroke-linecap="round"/>
+                  <path class="bq-flow slow" d="M10 187.6 C80 189 160 186.4 240 188.4 C290 189.4 320 187.4 352 188" fill="none" stroke="#fca5a5" stroke-width=".8" opacity=".2" stroke-dasharray="2 12" stroke-linecap="round"/>
+                  <g id="gRbcLayer"></g>
+                </g>
+                <rect x="14.6" y="177.4" width="330.8" height="13.6" rx="6.8" fill="none" stroke="#26060d" stroke-width=".9" opacity=".65"/>
+              </g>
+              <text class="bq-lbl epi" x="16" y="72">표피</text>
+              <text class="bq-lbl col" x="16" y="106">콜라겐 쿠션(진피)</text>
+              <text class="bq-lbl fat" x="344" y="147" text-anchor="end">피하지방 세포층</text>
+              <text class="bq-lbl ves" x="16" y="206">모세혈관</text>
+              <text class="bq-lbl rbc" x="344" y="206" text-anchor="end">적혈구</text>
+              <g id="gCushionFx" opacity="0">
+                <ellipse id="gCushionRing1" cx="180" cy="108" rx="24" ry="8" fill="none" stroke="#5eead4" stroke-width="1.5" opacity=".8"/>
+                <ellipse id="gCushionRing2" cx="180" cy="108" rx="14" ry="5" fill="none" stroke="#99f6e4" stroke-width="1.1" opacity=".6"/>
+              </g>
+              <ellipse id="gHitFlash" cx="180" cy="60" rx="30" ry="9" fill="url(#gFlash)" opacity="0"/>
+              <g id="gImp" opacity="0">
+                <ellipse cx="0" cy="2" rx="30" ry="6" fill="url(#gImpGlow)" opacity=".8"/>
+                <path d="M-20 -27 Q0 -31 20 -27 Q26 -26 26 -19 L26 -8 Q26 0 17 0 L-17 0 Q-26 0 -26 -8 L-26 -19 Q-26 -26 -20 -27 Z" fill="url(#gImpG)" stroke="#f4faff" stroke-width="1.2"/>
+                <path d="M-18 -24.5 Q0 -27.5 18 -24.5" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".8" stroke-linecap="round"/>
+                <path d="M-17 -3.5 L-9 -3.5 M9 -3.5 L17 -3.5" stroke="#22364a" stroke-width="1.2" opacity=".5" stroke-linecap="round"/>
+                <path d="M-4 -17 L-4 -8.5 M-7.5 -12 L-4 -8 L-0.5 -12" fill="none" stroke="#fff7d6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+                <path d="M-34 -20 L-30 -14 M34 -20 L30 -14" stroke="#bae6fd" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>
+              </g>
+              <g id="gHitFx" opacity="0">
+                <path d="M180 47 L180 38 M162 50 L156 43 M198 50 L204 43 M148 58 L139 56 M212 58 L221 56" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <text class="bq-fx" x="214" y="41" transform="rotate(-8 214 41)">톡!</text>
+              </g>
+              <g id="gBadgeG" opacity="0">
+                <rect id="gBadgeBg" x="8" y="7" width="80" height="21" rx="10.5" fill="rgba(7,22,20,.86)" stroke="#2dd4bf" stroke-width="1"/>
+                <text id="gBadgeT" class="bq-badge" x="17" y="21.6" fill="#99f6e4">충격 흡수 ✓</text>
+              </g>
+            </g>
+            <rect x=".5" y=".5" width="359" height="211" rx="12" fill="none" stroke="#1e3a58" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <div class="bruise-card thin">
+          <div class="bc-h"><span class="bc-no">2</span><b>얇은 쿠션 · 가는 혈관 · 얇은 피부</b></div>
+          <svg class="bq-svg" id="bruiseSvgThin" viewBox="0 0 360 212" preserveAspectRatio="xMidYMid meet" role="img" aria-label="얇은 쿠션 단면 모식도. 얇고 투명한 표피, 성긴 콜라겐 섬유 쿠션, 얇은 피하지방층, 벽이 가늘고 약한 모세혈관. 위에서 충격이 내려오면 쿠션이 푹 꺼지며 혈관 벽이 찢어져 적혈구가 간질로 새어 나와 검붉은 멍이 번지고, 얇은 피부를 통해 겉면까지 멍이 비쳐 보인다">
+            <defs>
+              <linearGradient id="tBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101d33"/><stop offset="1" stop-color="#071120"/></linearGradient>
+              <radialGradient id="tVig" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#5a2536" stop-opacity=".28"/><stop offset="1" stop-color="#071120" stop-opacity="0"/></radialGradient>
+              <linearGradient id="tDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#281623"/><stop offset="1" stop-color="#0f0a13"/></linearGradient>
+              <linearGradient id="tEpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4e8"/><stop offset=".45" stop-color="#fbd6c0"/><stop offset="1" stop-color="#eeb69a"/></linearGradient>
+              <linearGradient id="tDerm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d2a3c"/><stop offset="1" stop-color="#2f1828"/></linearGradient>
+              <linearGradient id="tFatBed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36232f"/><stop offset="1" stop-color="#21141e"/></linearGradient>
+              <linearGradient id="tCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe6cf"/><stop offset="1" stop-color="#f7c4a2"/></linearGradient>
+              <radialGradient id="tAdipo" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff5d2"/><stop offset=".36" stop-color="#f7d172"/><stop offset=".72" stop-color="#d99934"/><stop offset="1" stop-color="#784410"/></radialGradient>
+              <linearGradient id="tWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0ee"/><stop offset=".45" stop-color="#e884b4"/><stop offset="1" stop-color="#861546"/></linearGradient>
+              <linearGradient id="tLumen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c050c"/><stop offset=".45" stop-color="#5a1322"/><stop offset="1" stop-color="#2c050c"/></linearGradient>
+              <radialGradient id="tRbc" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#8f1414"/><stop offset=".42" stop-color="#dc2f2f"/><stop offset=".78" stop-color="#f87171"/><stop offset="1" stop-color="#a51a1a"/></radialGradient>
+              <radialGradient id="tBruise" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4a0b20" stop-opacity=".95"/><stop offset=".45" stop-color="#7d1b41" stop-opacity=".78"/><stop offset=".8" stop-color="#8f2a4a" stop-opacity=".35"/><stop offset="1" stop-color="#8f2a4a" stop-opacity="0"/></radialGradient>
+              <radialGradient id="tBruiseCoreG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2d0512" stop-opacity=".95"/><stop offset=".6" stop-color="#5c1020" stop-opacity=".7"/><stop offset="1" stop-color="#5c1020" stop-opacity="0"/></radialGradient>
+              <radialGradient id="tSurfBruiseG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5a0f2e" stop-opacity="1"/><stop offset=".55" stop-color="#7d1a41" stop-opacity=".82"/><stop offset="1" stop-color="#7d1a41" stop-opacity="0"/></radialGradient>
+              <radialGradient id="tFlash" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1f2" stop-opacity=".85"/><stop offset=".45" stop-color="#fb7185" stop-opacity=".55"/><stop offset="1" stop-color="#f43f5e" stop-opacity="0"/></radialGradient>
+              <linearGradient id="tImpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#e8f3ff"/><stop offset=".68" stop-color="#9db8d3"/><stop offset="1" stop-color="#557494"/></linearGradient>
+              <radialGradient id="tImpGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde68a" stop-opacity=".6"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+              <filter id="tSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter>
+              <clipPath id="tStageClip"><rect x="0" y="0" width="360" height="212" rx="12"/></clipPath>
+              <clipPath id="tEpiClip"><path d="M8 60 C56 54 122 53 180 56 C238 53 304 54 352 60 L352 70 C304 64 238 63 180 66 C122 63 56 64 8 70 Z"/></clipPath>
+              <clipPath id="tDermClip"><path d="M8 70 C56 64 122 63 180 66 C238 63 304 64 352 70 L352 94 C304 88 238 87 180 90 C122 87 56 88 8 94 Z"/></clipPath>
+              <clipPath id="tFatClip"><path d="M8 94 C56 88 122 87 180 90 C238 87 304 88 352 94 L352 114 C304 108 238 107 180 110 C122 107 56 108 8 114 Z"/></clipPath>
+              <clipPath id="tOuterClip"><rect x="10" y="121.5" width="340" height="15" rx="7.5"/></clipPath>
+              <clipPath id="tLumenClip"><rect x="13.6" y="124" width="332.8" height="10" rx="5"/></clipPath>
+            </defs>
+            <g clip-path="url(#tStageClip)">
+              <rect width="360" height="212" fill="url(#tBg)"/>
+              <rect width="360" height="212" fill="url(#tVig)"/>
+              <path d="M8 60 C56 54 122 53 180 56 C238 53 304 54 352 60 L352 150 Q352 154 348 154 L12 154 Q8 154 8 150 Z" fill="url(#tDeep)"/>
+              <g id="tEcm"></g>
+              <g id="tFatG">
+                <path d="M8 94 C56 88 122 87 180 90 C238 87 304 88 352 94 L352 114 C304 108 238 107 180 110 C122 107 56 108 8 114 Z" fill="url(#tFatBed)"/>
+                <g clip-path="url(#tFatClip)" id="tFatCells"></g>
+              </g>
+              <g id="tDermG">
+                <path d="M8 70 C56 64 122 63 180 66 C238 63 304 64 352 70 L352 94 C304 88 238 87 180 90 C122 87 56 88 8 94 Z" fill="url(#tDerm)"/>
+                <g clip-path="url(#tDermClip)" id="tCollagenG"></g>
+              </g>
+              <g id="tEpiG">
+                <path d="M8 60 C56 54 122 53 180 56 C238 53 304 54 352 60 L352 70 C304 64 238 63 180 66 C122 63 56 64 8 70 Z" fill="url(#tEpi)" fill-opacity=".84" stroke="#ffe3cf" stroke-width=".85"/>
+                <path d="M8 60 C56 54 122 53 180 56 C238 53 304 54 352 60" fill="none" stroke="#fff8f0" stroke-width="1.7" opacity=".9" stroke-linecap="round"/>
+                <path d="M8 65 C56 59 122 58 180 61 C238 58 304 59 352 65" fill="none" stroke="#ffe9d6" stroke-width=".7" opacity=".5"/>
+                <path d="M8 70 C56 64 122 63 180 66 C238 63 304 64 352 70" fill="none" stroke="#ffe0cc" stroke-width=".8" opacity=".55"/>
+                <path d="M120 58.2 q2.5 1.6 5 0 M250 57.8 q2.5 1.6 5 0" fill="none" stroke="#c9866c" stroke-width=".8" opacity=".45" stroke-linecap="round"/>
+                <g clip-path="url(#tEpiClip)"><ellipse id="tSurfBruise" cx="180" cy="61" rx="2" ry="1.2" fill="url(#tSurfBruiseG)" opacity="0"/><path id="tSurfLine" d="M150 57.4 C161 56 171 55.2 180 56.2 C189 55.2 199 56 210 57.4" fill="none" stroke="#6f1838" stroke-width="1.7" stroke-linecap="round" opacity="0"/></g>
+              </g>
+              <g id="tVesselG">
+                <rect x="10" y="121.5" width="340" height="15" rx="7.5" fill="none" stroke="#e879a8" stroke-width="4" opacity=".12" filter="url(#tSoft)"/>
+                <rect x="10" y="121.5" width="340" height="15" rx="7.5" fill="url(#tWall)" stroke="#f9a8d4" stroke-width=".7" stroke-opacity=".55"/>
+                <rect x="13.6" y="124" width="332.8" height="10" rx="5" fill="url(#tLumen)"/>
+                <g clip-path="url(#tOuterClip)" id="tWallCells"></g>
+                <g clip-path="url(#tLumenClip)">
+                  <path class="bq-flow" d="M10 127.6 C90 126 170 129.6 250 127.6 C290 126.6 320 128.6 352 127.6" fill="none" stroke="#fecaca" stroke-width=".9" opacity=".26" stroke-dasharray="3 10" stroke-linecap="round"/>
+                  <path class="bq-flow slow" d="M10 131.6 C100 132.6 180 130.4 260 131.8 C300 132.4 326 131.2 352 131.6" fill="none" stroke="#fca5a5" stroke-width=".7" opacity=".18" stroke-dasharray="2 11" stroke-linecap="round"/>
+                  <g id="tRbcLayer"></g>
+                </g>
+                <rect x="13.6" y="124" width="332.8" height="10" rx="5" fill="none" stroke="#22050b" stroke-width=".9" opacity=".65"/>
+                <g id="tRuptureG">
+                  <path id="tGap" d="M171.6 121.1 L188.4 121.1 L185.6 125.4 L174.4 125.4 Z" fill="#17030a" opacity="0"/>
+                  <path id="tFlapL" d="M172 125.2 L172 120.2 Q167.2 119 164.8 121.2 Q168 123.5 171.2 126.5 Z" fill="url(#tWall)" stroke="#f9a8d4" stroke-width=".6"/>
+                  <path id="tFlapR" d="M188 125.2 L188 120.2 Q192.8 119 195.2 121.2 Q192 123.5 188.8 126.5 Z" fill="url(#tWall)" stroke="#f9a8d4" stroke-width=".6"/>
+                </g>
+                <g id="tBruiseG">
+                  <ellipse id="tBruisePool" cx="180" cy="110" rx="3" ry="2" fill="url(#tBruise)" opacity="0"/>
+                  <ellipse id="tBruiseCore" cx="180" cy="122" rx="1" ry="1" fill="url(#tBruiseCoreG)" opacity="0"/>
+                </g>
+                <g id="tLeakLayer"></g>
+                <ellipse id="tHitFlash" cx="180" cy="127" rx="30" ry="11" fill="url(#tFlash)" opacity="0"/>
+              </g>
+              <text class="bq-lbl epi" x="16" y="64">얇은 표피</text>
+              <text class="bq-lbl col" x="16" y="84">성긴 콜라겐</text>
+              <text class="bq-lbl fat" x="344" y="104" text-anchor="end">얇은 지방층</text>
+              <text class="bq-lbl ves" x="16" y="153">가는 모세혈관</text>
+              <text class="bq-lbl rbc" x="344" y="153" text-anchor="end">적혈구</text>
+              <g id="tCalloutG" opacity="0">
+                <text class="bq-call" x="180" y="177" text-anchor="middle">적혈구가 간질로 새어 나와</text>
+                <text class="bq-call hot" x="180" y="193" text-anchor="middle">멍이 피부 겉면까지 비쳐 보임</text>
+              </g>
+              <g id="tImp" opacity="0">
+                <ellipse cx="0" cy="2" rx="30" ry="6" fill="url(#tImpGlow)" opacity=".8"/>
+                <path d="M-20 -27 Q0 -31 20 -27 Q26 -26 26 -19 L26 -8 Q26 0 17 0 L-17 0 Q-26 0 -26 -8 L-26 -19 Q-26 -26 -20 -27 Z" fill="url(#tImpG)" stroke="#f4faff" stroke-width="1.2"/>
+                <path d="M-18 -24.5 Q0 -27.5 18 -24.5" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".8" stroke-linecap="round"/>
+                <path d="M-17 -3.5 L-9 -3.5 M9 -3.5 L17 -3.5" stroke="#22364a" stroke-width="1.2" opacity=".5" stroke-linecap="round"/>
+                <path d="M-4 -17 L-4 -8.5 M-7.5 -12 L-4 -8 L-0.5 -12" fill="none" stroke="#fff7d6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+                <path d="M-34 -20 L-30 -14 M34 -20 L30 -14" stroke="#bae6fd" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>
+              </g>
+              <g id="tHitFx" opacity="0">
+                <path d="M180 47 L180 38 M162 50 L156 43 M198 50 L204 43 M148 58 L139 56 M212 58 L221 56" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <text class="bq-fx" x="214" y="41" transform="rotate(-8 214 41)">톡!</text>
+              </g>
+              <g id="tBadgeG" opacity="0">
+                <rect id="tBadgeBg" x="8" y="7" width="130" height="21" rx="10.5" fill="rgba(34,10,16,.88)" stroke="#fb7185" stroke-width="1"/>
+                <text id="tBadgeT" class="bq-badge" x="17" y="21.6" fill="#fecdd3">혈관 직격 · 적혈구 누출</text>
+              </g>
+            </g>
+            <rect x=".5" y=".5" width="359" height="211" rx="12" fill="none" stroke="#4a2230" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="qa-bar">
+        <button class="qa-replay" type="button" id="btnImpactReplay"><span class="rp" aria-hidden="true">▶</span>충격 다시 보기</button>
+        <span class="qa-hint">충격 파동은 자동으로 반복돼요</span>
+      </div>
+
+      <ol class="qa-points">
+        <li><span class="qno">1</span><p><b>쿠션(콜라겐)과 혈관 벽 차이</b> — 혈관을 감싸는 쿠션이 얇고 혈관 벽이 가늘면 작은 충격에도 모세혈관이 쉽게 터져요.</p></li>
+        <li><span class="qno">2</span><p><b>얇은 피부의 비침 효과</b> — 피부가 얇고 밝을수록 같은 양의 출혈도 바깥에서 더 진하고 넓게 비쳐 보여요.</p></li>
+      </ol>
+      <p class="qa-foot">※ 부딪힌 자리에만 생기는 건 흔한 체질이지만, 이유 없이 큰 멍이 잦거나 코피·지혈이 오래 걸리면 혈액검사를 참고하세요.</p>
+    </div>
   </div>
 </div>
 
@@ -2138,6 +2409,354 @@ function afterChange(partChanged){
 }
 
 /* ============================================================
+   9-d. 생활 Q&A — 멍이 잘 드는 이유 (해부 모션그래픽)
+============================================================ */
+const QAT = { CYCLE: 5.8, DROP0: .5, HIT: 1.2, ATK: .12, HOLD: .28, REB: .56 };
+const QA_G_DIPMAX = 22 * .12 + 50 * .085 + 44 * .055;   // ≈ 9.31
+const QA_T_DIPMAX = 10 * .24 + 24 * .44 + 20 * .30;     // ≈ 18.96
+const QA_LEAK_T = [
+  [-24, -22], [-14, -31], [-4, -15], [7, -27], [17, -19], [25, -7],
+  [-31, -10], [29, -14], [-18, -4], [12, -5], [3, -36], [-8, -42]
+];
+let qaEl = null, qaStart = 0, qaVisible = false, sciTabCur = 'steps';
+
+function qaRng(seed){
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function qaClamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+function qaEaseOut(k){ return 1 - Math.pow(1 - k, 3); }
+function qaPulse(tc, hit, atk, hold, reb){
+  const x = tc - hit;
+  if (x <= 0) return 0;
+  if (x < atk) return 1 - Math.pow(1 - x / atk, 3);
+  if (x < atk + hold) return 1;
+  const r = (x - atk - hold) / reb;
+  if (r >= 1) return 0;
+  return Math.cos(r * Math.PI * 1.5) * Math.pow(1 - r, 1.15) * (1 - .12 * r);
+}
+function qaCurve(pts){
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+function qaWavy(x0, x1, yc, amp, freq, phase, n){
+  const pts = [];
+  for (let i = 0; i <= n; i++){
+    const x = x0 + (x1 - x0) * i / n;
+    const y = yc + Math.sin((x - x0) * freq + phase) * amp + Math.sin((x - x0) * freq * 2.3 + phase * 1.7) * amp * .32;
+    pts.push([x, y]);
+  }
+  return qaCurve(pts);
+}
+
+/* 콜라겐 섬유 다발 — 촘촘히 엮인 직조 망 (진피) */
+function qaFibers(group, prefix, yTop, yBot, dense, seed){
+  const rnd = qaRng(seed);
+  const hSpan = Math.max(14, yBot - yTop);
+  if (dense){
+    // 1) 가로로 완만하게 물결치는 섬유 다발
+    const nH = 7;
+    for (let i = 0; i < nH; i++){
+      const yc = lerp(yTop, yBot, (i + .5) / nH) + (rnd() - .5) * 3;
+      const d = qaWavy(4, 356, yc, 2.6 + rnd() * 3.4, .045 + rnd() * .03, rnd() * 6.28, 10);
+      svgEl('path', { d, fill: 'none', stroke: '#7c3f52', 'stroke-width': (2.8 + rnd() * 1.2).toFixed(2), 'stroke-linecap': 'round', opacity: .26 }, group);
+      svgEl('path', { d, fill: 'none', stroke: `url(#${prefix}Col)`, 'stroke-width': (1.05 + rnd() * 1.15).toFixed(2), 'stroke-linecap': 'round', opacity: (.42 + rnd() * .34).toFixed(2) }, group);
+    }
+    // 2) 서로 반대 방향으로 비스듬히 엇갈리는 직조 다발
+    const weave = (dir) => {
+      for (let i = 0; i < 10; i++){
+        const x0 = -40 + i * (420 / 9) + (rnd() - .5) * 18;
+        const yStart = yTop - 6 + rnd() * (hSpan + 12);
+        const len = 110 + rnd() * 90;
+        const slope = dir * (.26 + rnd() * .16);
+        const ph = rnd() * 6.28;
+        const pts = [];
+        for (let k = 0; k <= 5; k++){
+          const u = k / 5, x = x0 + len * u;
+          pts.push([x, yStart + (x - x0) * slope + Math.sin(u * 5 + ph) * (1.5 + rnd() * 1.1)]);
+        }
+        const d = qaCurve(pts);
+        svgEl('path', { d, fill: 'none', stroke: '#7c3f52', 'stroke-width': (2.6 + rnd() * 1.2).toFixed(2), 'stroke-linecap': 'round', opacity: .24 }, group);
+        svgEl('path', { d, fill: 'none', stroke: `url(#${prefix}Col)`, 'stroke-width': (.9 + rnd() * .95).toFixed(2), 'stroke-linecap': 'round', opacity: (.36 + rnd() * .34).toFixed(2) }, group);
+      }
+    };
+    weave(1); weave(-1);
+    // 3) 짧게 건너 묶는 섬유 (그물 눈)
+    for (let i = 0; i < 16; i++){
+      const cx = 20 + rnd() * 322, cy = yTop + 4 + rnd() * (hSpan - 8);
+      const pts = [[cx - 12, cy + rnd() * 10 - 5], [cx - 4, cy + rnd() * 6 - 3], [cx + 4, cy + rnd() * 6 - 3], [cx + 12, cy + rnd() * 10 - 5]];
+      svgEl('path', { d: qaCurve(pts), fill: 'none', stroke: '#ffe3c4', 'stroke-width': (.6 + rnd() * .5).toFixed(2), 'stroke-linecap': 'round', opacity: (.3 + rnd() * .3).toFixed(2) }, group);
+    }
+    // 4) 섬유아세포
+    for (let i = 0; i < 7; i++){
+      const fx = 36 + rnd() * 288, fy = yTop + 8 + rnd() * (hSpan - 16), rot = (rnd() * 80 - 40).toFixed(0);
+      const fg = svgEl('g', { transform: `translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${rot})` }, group);
+      svgEl('ellipse', { rx: 6.4, ry: 2.4, fill: '#e8a2b8', opacity: .8 }, fg);
+      svgEl('ellipse', { cx: -.4, cy: 0, rx: 2.6, ry: 1.05, fill: '#69243c', opacity: .85 }, fg);
+    }
+  } else {
+    // 얇고 성긴 콜라겐 — 가느다란 긴 가닥 몇 개 + 끊긴 조각
+    const nH = 4;
+    for (let i = 0; i < nH; i++){
+      const yc = lerp(yTop, yBot, (i + .5) / nH) + (rnd() - .5) * 2;
+      const d = qaWavy(8, 352, yc, 1.6 + rnd() * 1.8, .03 + rnd() * .02, rnd() * 6.28, 9);
+      svgEl('path', { d, fill: 'none', stroke: `url(#${prefix}Col)`, 'stroke-width': (.6 + rnd() * .45).toFixed(2), 'stroke-linecap': 'round', opacity: (.24 + rnd() * .22).toFixed(2) }, group);
+    }
+    for (let i = 0; i < 6; i++){
+      const x0 = 8 + rnd() * 300, y0 = yTop + 2 + rnd() * (hSpan - 4);
+      const len = 34 + rnd() * 50, slope = (rnd() - .5) * 22;
+      const pts = [];
+      for (let k = 0; k <= 3; k++){
+        const u = k / 3;
+        pts.push([x0 + len * u, y0 + slope * u + Math.sin(u * 4 + rnd() * 3) * 1.4]);
+      }
+      svgEl('path', { d: qaCurve(pts), fill: 'none', stroke: `url(#${prefix}Col)`, 'stroke-width': (.55 + rnd() * .4).toFixed(2), 'stroke-linecap': 'round', opacity: (.22 + rnd() * .2).toFixed(2) }, group);
+    }
+    for (let i = 0; i < 5; i++){
+      const x0 = 20 + rnd() * 280, y0 = yTop + 3 + rnd() * (hSpan - 6);
+      const pts = [[x0, y0], [x0 + 10, y0 + rnd() * 5 - 2.5], [x0 + 22, y0 + rnd() * 7 - 3.5]];
+      svgEl('path', { d: qaCurve(pts), fill: 'none', stroke: '#ffe0c8', 'stroke-width': .65, 'stroke-linecap': 'round', opacity: .24 }, group);
+    }
+  }
+}
+
+/* 입체 피하지방 세포(아디포사이트) */
+function qaAdipocytes(group, prefix, rows, rMin, rMax, x0, x1, skip, seed){
+  const rnd = qaRng(seed);
+  rows.forEach((yc, ri) => {
+    let x = x0 + (ri % 2 ? rMax * 1.6 : 0);
+    while (x < x1){
+      const r = rMin + rnd() * (rMax - rMin);
+      const rx = r * (.98 + rnd() * .12), ry = r * (.82 + rnd() * .12);
+      if (rnd() < skip){ x += rx * 1.9; continue; }
+      const cy = yc + (rnd() - .5) * 3;
+      const g = svgEl('g', { transform: `translate(${x.toFixed(1)} ${cy.toFixed(1)})` }, group);
+      svgEl('ellipse', { rx: rx.toFixed(1), ry: ry.toFixed(1), fill: `url(#${prefix}Adipo)`, stroke: '#ffe9b8', 'stroke-width': .55, 'stroke-opacity': .42 }, g);
+      svgEl('ellipse', { cx: (-rx * .32).toFixed(1), cy: (-ry * .34).toFixed(1), rx: (rx * .34).toFixed(1), ry: (ry * .24).toFixed(1), fill: '#fffbe8', opacity: .55 }, g);
+      svgEl('path', { d: `M${(rx * .5).toFixed(1)} ${(ry * .46).toFixed(1)} A ${(rx * .7).toFixed(1)} ${(ry * .7).toFixed(1)} 0 0 0 ${(-rx * .16).toFixed(1)} ${(ry * .8).toFixed(1)}`, fill: 'none', stroke: '#7c470f', 'stroke-width': .8, opacity: .3, 'stroke-linecap': 'round' }, g);
+      svgEl('ellipse', { cx: (rx * .56).toFixed(1), cy: (-ry * .46).toFixed(1), rx: 1.9, ry: 1.25, fill: '#a4510d', opacity: .55 }, g);
+      x += rx * 1.86 + rnd() * 2;
+    }
+  });
+}
+
+/* 원반형 적혈구 */
+function qaRbc(parent, prefix, rx, ry){
+  const g = svgEl('g', {}, parent);
+  svgEl('ellipse', { rx, ry, fill: `url(#${prefix}Rbc)`, stroke: '#7f1d1d', 'stroke-width': .45, 'stroke-opacity': .75 }, g);
+  svgEl('ellipse', { rx: (rx * .5).toFixed(2), ry: (ry * .46).toFixed(2), fill: '#5c0d12', opacity: .5 }, g);
+  svgEl('path', { d: `M${(-rx * .7).toFixed(2)} ${(-ry * .48).toFixed(2)} A ${(rx * .82).toFixed(2)} ${(ry * .82).toFixed(2)} 0 0 1 ${(-rx * .06).toFixed(2)} ${(-ry * .9).toFixed(2)}`, fill: 'none', stroke: '#ffe4e6', 'stroke-width': .85, opacity: .62, 'stroke-linecap': 'round' }, g);
+  return g;
+}
+function qaFlowCells(layer, prefix, cfg, seed){
+  const rnd = qaRng(seed), arr = [];
+  for (let i = 0; i < cfg.n; i++){
+    const g = qaRbc(layer, prefix, cfg.rx, cfg.ry);
+    arr.push({ el: g, x0: rnd() * cfg.span, sp: cfg.vMin + rnd() * (cfg.vMax - cfg.vMin), yj: (rnd() - .5) * cfg.yJit, ph: rnd() * 6.28, rot: (rnd() - .5) * 34, sc: .86 + rnd() * .26 });
+  }
+  return arr;
+}
+
+/* 내피세포 혈관벽 — 세포 경계선 + 핵 */
+function qaWallCells(parent, o, l, step, dense){
+  const topH = l.y - o.y, botY = l.y + l.h, botH = o.y + o.h - botY;
+  let x = o.x + o.rx + 10, k = 0;
+  while (x < o.x + o.w - o.rx - 6){
+    const dx = (k % 2 ? 2.2 : -2.2);
+    svgEl('path', { d: `M${x.toFixed(1)} ${(o.y + 1.1).toFixed(1)} Q${(x + dx).toFixed(1)} ${(o.y + topH * .5).toFixed(1)} ${x.toFixed(1)} ${(l.y - .8).toFixed(1)}`, fill: 'none', stroke: '#9d174d', 'stroke-width': dense ? .9 : .65, opacity: dense ? .5 : .45, 'stroke-linecap': 'round' }, parent);
+    const xb = x + step * .5;
+    svgEl('path', { d: `M${xb.toFixed(1)} ${(botY + .8).toFixed(1)} Q${(xb - dx).toFixed(1)} ${(botY + botH * .5).toFixed(1)} ${xb.toFixed(1)} ${(o.y + o.h - 1.1).toFixed(1)}`, fill: 'none', stroke: '#9d174d', 'stroke-width': dense ? .9 : .65, opacity: dense ? .5 : .45, 'stroke-linecap': 'round' }, parent);
+    svgEl('ellipse', { cx: (x - step * .25).toFixed(1), cy: (o.y + topH * .52).toFixed(1), rx: dense ? 3.4 : 2.3, ry: dense ? 1.25 : .8, fill: '#ffe4ef', opacity: .72, stroke: '#c2488b', 'stroke-width': .3 }, parent);
+    if (dense) svgEl('ellipse', { cx: (xb + step * .25).toFixed(1), cy: (botY + botH * .5).toFixed(1), rx: 3.1, ry: 1.2, fill: '#ffe4ef', opacity: .64, stroke: '#c2488b', 'stroke-width': .3 }, parent);
+    x += step; k++;
+  }
+}
+
+function qaLeakCells(layer){
+  const rnd = qaRng(4242), arr = [];
+  QA_LEAK_T.forEach(t => {
+    const g = qaRbc(layer, 't', 6, 3.7);
+    arr.push({
+      el: g, ox: 180 + (rnd() - .5) * 5, oy: 128 + (rnd() - .5) * 3,
+      tx: 180 + t[0] + (rnd() - .5) * 2, ty: 126 + t[1] + (rnd() - .5) * 2,
+      dx: (rnd() - .5) * 4, delay: .04 + rnd() * .04, rot: (rnd() - .5) * 120, ph: rnd() * 6.28
+    });
+  });
+  return arr;
+}
+
+function setQaLayer(el, bottomY, sy, ty, sx){
+  el.setAttribute('transform', `translate(0 ${ty.toFixed(2)}) translate(180 ${bottomY}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-180 ${-bottomY})`);
+}
+
+function buildBruiseScene(){
+  const gs = $('#bruiseSvgGood'), ts = $('#bruiseSvgThin');
+  if (!gs || !ts || qaEl) return;
+  // ① 튼튼한 쿠션
+  qaFibers($('#gCollagenG'), 'g', 84, 125, true, 1207);
+  qaAdipocytes($('#gFatCells'), 'g', [139.5, 157.5], 9.3, 11.2, 12, 352, 0, 731);
+  qaWallCells($('#gWallCells'), { x: 10, y: 172.5, w: 340, h: 23, rx: 11.5 }, { x: 14.6, y: 177.4, w: 330.8, h: 13.6, rx: 6.8 }, 36, true);
+  // ② 얇은 쿠션
+  qaFibers($('#tCollagenG'), 't', 70, 87, false, 3301);
+  qaAdipocytes($('#tFatCells'), 't', [100.5], 6.5, 8.4, 12, 350, .26, 977);
+  qaWallCells($('#tWallCells'), { x: 10, y: 121.5, w: 340, h: 15, rx: 7.5 }, { x: 13.6, y: 124, w: 332.8, h: 10, rx: 5 }, 46, false);
+  const ecm = $('#tEcm'), ernd = qaRng(808);
+  for (let i = 0; i < 22; i++){
+    svgEl('circle', { cx: (16 + ernd() * 328).toFixed(1), cy: (113 + ernd() * 7.5).toFixed(1), r: (.55 + ernd() * .7).toFixed(2), fill: i % 3 ? '#c98aa0' : '#7dd3fc', opacity: (.16 + ernd() * .22).toFixed(2) }, ecm);
+  }
+  qaEl = {
+    modal: $('#mSci'),
+    gFatG: $('#gFatG'), gDermG: $('#gDermG'), gEpiG: $('#gEpiG'), gVesselG: $('#gVesselG'),
+    tFatG: $('#tFatG'), tDermG: $('#tDermG'), tEpiG: $('#tEpiG'), tVesselG: $('#tVesselG'),
+    gImp: $('#gImp'), tImp: $('#tImp'), gHitFx: $('#gHitFx'), tHitFx: $('#tHitFx'),
+    gHitFlash: $('#gHitFlash'), tHitFlash: $('#tHitFlash'),
+    gBadgeG: $('#gBadgeG'), tBadgeG: $('#tBadgeG'),
+    gCushionFx: $('#gCushionFx'), gCushionRing1: $('#gCushionRing1'), gCushionRing2: $('#gCushionRing2'),
+    tGap: $('#tGap'), tFlapL: $('#tFlapL'), tFlapR: $('#tFlapR'),
+    tBruisePool: $('#tBruisePool'), tBruiseCore: $('#tBruiseCore'), tSurfBruise: $('#tSurfBruise'), tSurfLine: $('#tSurfLine'),
+    tCalloutG: $('#tCalloutG'),
+    flowG: qaFlowCells($('#gRbcLayer'), 'g', { n: 9, rx: 8, ry: 4.7, span: 374, cy: 184.2, yJit: 3.2, vMin: 17, vMax: 30 }, 51),
+    flowT: qaFlowCells($('#tRbcLayer'), 't', { n: 6, rx: 6, ry: 3.7, span: 368, cy: 129, yJit: 2.3, vMin: 13, vMax: 22 }, 77),
+    leak: qaLeakCells($('#tLeakLayer'))
+  };
+  fitQaBadges();
+}
+
+function fitQaBadges(){
+  [['gBadgeT', 'gBadgeBg'], ['tBadgeT', 'tBadgeBg']].forEach(pair => {
+    const te = $('#' + pair[0]), bg = $('#' + pair[1]);
+    if (te && bg){
+      const w = te.getComputedTextLength();
+      if (w > 0) bg.setAttribute('width', (w + 20).toFixed(1));
+    }
+  });
+}
+
+function updateBruise(now){
+  if (!qaEl || !qaVisible) return;
+  if (!qaEl.modal.classList.contains('on')) return;
+  const tSec = now / 1000;
+  const C = QAT.CYCLE, HIT = QAT.HIT;
+  const tc = (((now - qaStart) / 1000) % C + C) % C;
+  const endFade = 1 - qaClamp01((tc - (C - .5)) / .5);
+  const p = qaPulse(tc, HIT, QAT.ATK, QAT.HOLD, QAT.REB);
+  const hitAge = tc - HIT;
+
+  // 흐르는 적혈구
+  const runFlow = (arr, xMin, span, cy) => arr.forEach(c => {
+    const x = xMin + ((c.x0 + c.sp * tSec) % span + span) % span;
+    const y = cy + c.yj + Math.sin(tSec * 1.7 + c.ph) * 1.1;
+    c.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${c.rot.toFixed(1)}) scale(${c.sc.toFixed(2)})`);
+  });
+  runFlow(qaEl.flowG, -14, 374, 184.2);
+  runFlow(qaEl.flowT, -12, 368, 129);
+
+  // ① 튼튼한 쿠션 — 스프링처럼 눌렸다 튕김
+  const gSE = p * .12, gSD = p * .085, gSF = p * .055;
+  const gdF = 44 * gSF, gdD = 50 * gSD, gdE = 22 * gSE;
+  setQaLayer(qaEl.gFatG, 172, 1 - gSF, 0, 1 + gSF * .5);
+  setQaLayer(qaEl.gDermG, 128, 1 - gSD, gdF, 1 + gSD * .55);
+  setQaLayer(qaEl.gEpiG, 78, 1 - gSE, gdF + gdD, 1 + gSE * .4);
+  const gDip = gdF + gdD + gdE;
+  qaEl.gVesselG.setAttribute('transform', `translate(0 ${(.6 * p).toFixed(2)}) translate(180 184) scale(${(1 + .012 * p).toFixed(4)} ${(1 - .03 * p).toFixed(4)}) translate(-180 -184)`);
+
+  // ② 얇은 쿠션 — 푹 꺼짐
+  const tSE = p * .24, tSD = p * .44, tSF = p * .30;
+  const tdF = 20 * tSF, tdD = 24 * tSD, tdE = 10 * tSE;
+  setQaLayer(qaEl.tFatG, 110, 1 - tSF, 0, 1 + tSF * .35);
+  setQaLayer(qaEl.tDermG, 90, 1 - tSD, tdF, 1 + tSD * .28);
+  setQaLayer(qaEl.tEpiG, 66, 1 - tSE, tdF + tdD, 1 + tSE * .25);
+  const tDip = tdF + tdD + tdE;
+  qaEl.tVesselG.setAttribute('transform', `translate(0 ${(1.6 * p).toFixed(2)}) translate(180 129) scale(${(1 + .03 * p).toFixed(4)} ${(1 - .22 * p).toFixed(4)}) translate(-180 -129)`);
+
+  // 외부 충격 임팩트 (톡!)
+  const surfY = 56;
+  const dropU = qaClamp01((tc - QAT.DROP0) / (HIT - QAT.DROP0));
+  const relStart = HIT + QAT.ATK + QAT.HOLD;
+  const relU = qaClamp01((tc - relStart) / QAT.REB);
+  let yG, yT, vis;
+  if (tc < QAT.DROP0){ vis = 0; yG = yT = -46; }
+  else if (tc < HIT){ vis = 1; yG = yT = lerp(-46, surfY, dropU * dropU); }
+  else if (tc < relStart){ vis = 1; yG = surfY + gDip; yT = surfY + tDip; }
+  else if (relU < 1){
+    vis = 1 - qaClamp01((relU - .8) / .2);
+    yG = lerp(surfY + QA_G_DIPMAX, -46, relU * relU);
+    yT = lerp(surfY + QA_T_DIPMAX, -46, relU * relU);
+  } else { vis = 0; yG = yT = -46; }
+  qaEl.gImp.setAttribute('transform', `translate(180 ${yG.toFixed(2)})`);
+  qaEl.gImp.setAttribute('opacity', vis.toFixed(2));
+  qaEl.tImp.setAttribute('transform', `translate(180 ${yT.toFixed(2)})`);
+  qaEl.tImp.setAttribute('opacity', vis.toFixed(2));
+
+  // 톡! 버스트 + 플래시
+  const fxOp = hitAge < 0 ? 0 : 1 - qaClamp01((hitAge - .3) / .35);
+  const fxScale = 1 + .22 * Math.exp(-Math.max(0, hitAge) * 10);
+  const fxT = `translate(180 56) scale(${fxScale.toFixed(3)}) translate(-180 -56)`;
+  qaEl.gHitFx.setAttribute('opacity', fxOp.toFixed(2));
+  qaEl.gHitFx.setAttribute('transform', fxT);
+  qaEl.tHitFx.setAttribute('opacity', fxOp.toFixed(2));
+  qaEl.tHitFx.setAttribute('transform', fxT);
+  const flashOp = hitAge < 0 ? 0 : Math.max(0, 1 - hitAge / .42) * endFade;
+  qaEl.gHitFlash.setAttribute('opacity', (flashOp * .9).toFixed(2));
+  qaEl.tHitFlash.setAttribute('opacity', (flashOp * .95).toFixed(2));
+
+  // 배지 (상태 라벨)
+  const show = (t0, t1) => qaClamp01((tc - t0) / .18) * qaClamp01((t1 - tc) / .4);
+  qaEl.gBadgeG.setAttribute('opacity', (show(HIT + .12, HIT + 2.7) * endFade).toFixed(2));
+  qaEl.tBadgeG.setAttribute('opacity', (show(HIT + .18, C - .55) * endFade).toFixed(2));
+
+  // ① 쿠션 흡수 이펙트 (청록 파동)
+  qaEl.gCushionFx.setAttribute('opacity', (qaClamp01(p) * .9).toFixed(2));
+  qaEl.gCushionRing1.setAttribute('rx', (24 + 26 * qaClamp01(p)).toFixed(1));
+  qaEl.gCushionRing1.setAttribute('ry', (8 + 9 * qaClamp01(p)).toFixed(1));
+  qaEl.gCushionRing2.setAttribute('rx', (14 + 20 * qaClamp01(p)).toFixed(1));
+  qaEl.gCushionRing2.setAttribute('ry', (5 + 7 * qaClamp01(p)).toFixed(1));
+
+  // ② 혈관 벽 파열 + 적혈구 누출 + 멍 번짐
+  const gap = qaClamp01((hitAge - .02) / .16);
+  qaEl.tGap.setAttribute('opacity', (gap * endFade * .95).toFixed(2));
+  const rot = 42 * gap;
+  qaEl.tFlapL.setAttribute('transform', `rotate(${(-rot).toFixed(1)} 172 125)`);
+  qaEl.tFlapR.setAttribute('transform', `rotate(${rot.toFixed(1)} 188 125)`);
+
+  const bp = qaEaseOut(qaClamp01((hitAge - .22) / 1.7)) * endFade;
+  qaEl.tBruisePool.setAttribute('rx', lerp(3, 54, bp).toFixed(1));
+  qaEl.tBruisePool.setAttribute('ry', lerp(2, 30, bp).toFixed(1));
+  qaEl.tBruisePool.setAttribute('opacity', bp.toFixed(2));
+  qaEl.tBruiseCore.setAttribute('rx', lerp(1, 24, bp).toFixed(1));
+  qaEl.tBruiseCore.setAttribute('ry', lerp(1, 13, bp).toFixed(1));
+  qaEl.tBruiseCore.setAttribute('opacity', (bp * .9).toFixed(2));
+
+  const sp = qaEaseOut(qaClamp01((hitAge - .42) / 1.9)) * endFade;
+  qaEl.tSurfBruise.setAttribute('rx', lerp(2, 35, sp).toFixed(1));
+  qaEl.tSurfBruise.setAttribute('ry', lerp(1.2, 10.5, sp).toFixed(1));
+  qaEl.tSurfBruise.setAttribute('opacity', sp.toFixed(2));
+  qaEl.tSurfLine.setAttribute('opacity', (sp * .72).toFixed(2));
+
+  qaEl.tCalloutG.setAttribute('opacity', (qaClamp01((hitAge - .9) / .45) * endFade).toFixed(2));
+
+  qaEl.leak.forEach(c => {
+    const u = qaClamp01((hitAge - .07 - c.delay) / .62);
+    if (u <= 0){ c.el.setAttribute('opacity', 0); return; }
+    const q = 1 - u;
+    const px = q * q * c.ox + 2 * q * u * 180 + u * u * c.tx + Math.sin(Math.PI * u) * c.dx;
+    const py = q * q * c.oy + 2 * q * u * 117 + u * u * c.ty;
+    const drift = u >= 1 ? Math.sin(tSec * 1.3 + c.ph) * .6 : 0;
+    c.el.setAttribute('transform', `translate(${(px + drift).toFixed(1)} ${py.toFixed(1)}) rotate(${c.rot.toFixed(1)})`);
+    c.el.setAttribute('opacity', (qaClamp01(u * 6) * endFade).toFixed(2));
+  });
+}
+
+/* ============================================================
    10. 애니메이션
 ============================================================ */
 let lastT = 0;
@@ -2150,6 +2769,7 @@ function loop(now){
   updateTilt(dt);
   updateAnatomy(t);
   updateVessel(t, dt);
+  updateBruise(now);
   requestAnimationFrame(loop);
 }
 
@@ -2164,8 +2784,32 @@ function openModal(id){
 }
 function closeModals(){ $$('.modal').forEach(m => m.classList.remove('on')); }
 
+function setSciTab(name){
+  sciTabCur = name === 'qa' ? 'qa' : 'steps';
+  const qa = sciTabCur === 'qa';
+  const tS = $('#sciTabSteps'), tQ = $('#sciTabQa');
+  if (!tS || !tQ) return;
+  tS.setAttribute('aria-selected', qa ? 'false' : 'true');
+  tQ.setAttribute('aria-selected', qa ? 'true' : 'false');
+  const pS = $('#sciPaneSteps'), pQ = $('#sciPaneQa');
+  if (pS) pS.hidden = qa;
+  if (pQ) pQ.hidden = !qa;
+  const ti = $('#sciTitle');
+  if (ti) ti.textContent = qa ? '💡 생활 Q&A — 멍이 잘 드는 이유' : '🔬 과학 원리 — 다친 뒤 몸속 4단계';
+  qaVisible = qa;
+  if (qa){ qaStart = performance.now(); fitQaBadges(); }
+  const mb = $('#mSci .mbox'); if (mb) mb.scrollTop = 0;
+}
+
 function initModals(){
-  $('#btnSci').addEventListener('click', () => openModal('#mSci'));
+  $('#btnSci').addEventListener('click', () => { openModal('#mSci'); if (sciTabCur === 'qa') qaStart = performance.now(); });
+  const tS = $('#sciTabSteps'), tQ = $('#sciTabQa');
+  if (tS) tS.addEventListener('click', () => setSciTab('steps'));
+  if (tQ) tQ.addEventListener('click', () => setSciTab('qa'));
+  const chip = $('#qaChipBruise');
+  if (chip) chip.addEventListener('click', () => { qaStart = performance.now(); });
+  const rp = $('#btnImpactReplay');
+  if (rp) rp.addEventListener('click', () => { qaStart = performance.now(); });
   $('#btnCmp').addEventListener('click', () => openModal('#mCmp'));
   $('#btnSig').addEventListener('click', () => { renderSignals(); openModal('#mSig'); });
   $('#btnInfo').addEventListener('click', () => openModal('#mInfo'));
@@ -2244,6 +2888,7 @@ function init(){
   buildControls();
   buildAnatomy();
   buildVessel();
+  buildBruiseScene();
   initModals();
   initTip();
   applyLayout();
