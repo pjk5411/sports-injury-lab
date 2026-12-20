@@ -1265,13 +1265,8 @@ function computePhys(partKey, phaseIdx, treatKey){
 /* ============================================================
    5. 상태
 ============================================================ */
-const sPart = lsGet('sil2:part'), sPhase = lsGet('sil2:phase'), sTreat = lsGet('sil2:treat');
-const state = {
-  part: (sPart && PARTS[sPart]) ? sPart : 'ankle',
-  phase: (sPhase === '0' || sPhase === '1' || sPhase === '2') ? +sPhase : 0,
-  treat: (sTreat && CONCEPTS[sTreat]) ? sTreat : 'none'
-};
-if (state.treat !== 'none' && treatSet(state.part, state.phase).indexOf(state.treat) < 0) state.treat = 'none';
+/* 앱을 열 때마다 항상 '발목 · 다친 직후 · 처치 없음'으로 시작한다 — 이전 선택값은 복원하지 않음 */
+const state = { part: 'ankle', phase: 0, treat: 'none' };
 let target = computePhys(state.part, state.phase, conceptSim(state.treat));
 let cur = Object.assign({}, target);
 
@@ -1289,7 +1284,7 @@ function buildControls(){
   });
   gParts.addEventListener('click', e => {
     const b = e.target.closest('.btn'); if (!b) return;
-    state.part = b.dataset.part; lsSet('sil2:part', state.part);
+    state.part = b.dataset.part;
     afterChange(true);
   });
 
@@ -1302,14 +1297,14 @@ function buildControls(){
   });
   gTimes.addEventListener('click', e => {
     const b = e.target.closest('.btn'); if (!b) return;
-    state.phase = +b.dataset.phase; lsSet('sil2:phase', String(state.phase));
+    state.phase = +b.dataset.phase;
     afterChange(false);
   });
 
   const gTreat = $('#treats');
   gTreat.addEventListener('click', e => {
     const b = e.target.closest('.btn'); if (!b) return;
-    state.treat = b.dataset.treat; lsSet('sil2:treat', state.treat);
+    state.treat = b.dataset.treat;
     afterChange(false);
   });
 }
@@ -2135,7 +2130,7 @@ function render(){
 
 function afterChange(partChanged){
   if (state.treat !== 'none' && treatSet(state.part, state.phase).indexOf(state.treat) < 0){
-    state.treat = 'none'; lsSet('sil2:treat', 'none');
+    state.treat = 'none';
   }
   target = computePhys(state.part, state.phase, conceptSim(state.treat));
   if (partChanged) applyPart();
