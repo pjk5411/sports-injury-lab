@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>💪 알 배김(근육통) &amp; 회복 랩</title>
+<style>
+  :root{
+    --bg:#060a12;
+    --panel:#0c1626;
+    --panel2:#0f1c31;
+    --line:#1c2d44;
+    --line2:#2a4463;
+    --text:#eef4fb;
+    --muted:#9fb2c8;
+    --soft:#7e93ad;
+    --lig:#2dd4bf;
+    --lig2:#22d3ee;
+    --ten:#fb923c;
+    --ok:#34d399;
+    --warn:#fbbf24;
+    --bad:#f87171;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  html{background:var(--bg)}
+  body{
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    background:var(--bg);color:var(--text);overflow:hidden;
+    -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+    font-size:13px;line-height:1.45;
+  }
+  button{font-family:inherit;color:inherit}
+  button:focus-visible,a:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+  .app{
+    height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 84% -14%,rgba(34,211,238,.10),transparent 62%),
+      radial-gradient(760px 380px at -8% 116%,rgba(251,146,60,.075),transparent 60%),
+      var(--bg);
+  }
+
+  /* ---------------- header ---------------- */
+  .hd{
+    flex:0 0 auto;height:clamp(30px,4.9vh,44px);display:flex;align-items:center;gap:8px;
+    padding:0 clamp(8px,1.1vw,14px);border-bottom:1px solid rgba(41,70,101,.55);
+    min-width:0;overflow:hidden;
+  }
+  .brand{display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:0;flex:0 0 auto}
+  .brand .bi{font-size:clamp(12px,1.9vh,16px);line-height:1}
+  .brand .bt{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(12px,1.95vh,16.5px);letter-spacing:-.01em;color:#e8f4ff}
+  .brand .bs{font-size:clamp(8.6px,1.2vh,11px);color:#7d92aa;letter-spacing:.01em;white-space:nowrap}
+  .hd .sp{flex:1 1 auto;min-width:2px}
+  .hnote{font-size:clamp(8.4px,1.18vh,10.8px);color:#8298b1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .hbtn{
+    height:calc(100% - 9px);padding:0 clamp(7px,.95vw,12px);border:1px solid var(--line2);border-radius:999px;
+    background:#0d1a2c;color:#cfe0f2;font-size:clamp(9.2px,1.3vh,11.8px);font-weight:600;line-height:1;
+    display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+    transition:background .15s,border-color .15s;text-decoration:none;
+  }
+  .hbtn:hover{background:#122238;border-color:#3a5c82}
+  .hbtn:active{transform:scale(.97)}
+  .hbtn .hi{font-size:.95em;opacity:.95}
+  .hbtn.red{border-color:#6d4f14;background:#20180a;color:#fbd89f}
+  .hbtn.red:hover{background:#2b210c;border-color:#8a6418}
+  .hbtn.myth{border-color:#1f6f86;background:#0b2430;color:#a5f3fc}
+  .hbtn.myth:hover{background:#103241;border-color:#2b8aa6}
+  .hbtn.link{border-color:#33557b;background:#0c1b2f;color:#cfe3f7}
+  .hbtn.link:hover{background:#122a44;border-color:#4a76a3}
+  .hbtn.full[aria-pressed="true"]{border-color:#38bdf8;background:linear-gradient(180deg,#12395c,#0b1e34);color:#e0f2fe;box-shadow:inset 0 0 0 1px rgba(56,189,248,.35),0 0 8px rgba(14,165,233,.22)}
+  .hbtn.full[aria-pressed="true"]:hover{background:linear-gradient(180deg,#16456e,#0d253f);border-color:#7dd3fc}
+  .hbtn .hs{display:none}
+
+  @media (max-width:680px){
+    .brand .bs{display:none}
+    .hnote{display:none}
+    .hbtn.full .hl{display:none}
+    .hbtn{padding:0 clamp(6px,.8vw,9px);font-size:clamp(9px,1.2vh,11px);gap:3px}
+    .brand{min-width:0;overflow:hidden}
+  }
+  @media (max-width:520px){
+    .hd{gap:4px;padding:0 7px}
+    .brand .bt{font-size:12.4px}
+    .brand .bi{font-size:13px}
+    .brand{gap:4px}
+    .hbtn{padding:0 5px;font-size:9.6px;gap:2px}
+    .hbtn.full{padding:0 4px}
+    .hbtn.warn{padding:0 4px}
+  }
+  @media (max-width:379px){
+    .hd{gap:3px;padding:0 5px}
+    .brand .bt{font-size:12px}
+    .hbtn{padding:0 4px;font-size:9.2px;gap:2px}
+    .hbtn.link{padding:0 5px}
+  }
+
+  /* ---------------- dashboard ---------------- */
+  .dash{
+    flex:1 1 auto;min-height:0;min-width:0;
+    display:grid;grid-template-columns:43% 57%;gap:clamp(5px,.9vw,10px);
+    padding:clamp(5px,.9vh,8px) clamp(8px,1.1vw,14px) calc(clamp(6px,1vh,10px) + env(safe-area-inset-bottom));
+  }
+  .left{display:flex;flex-direction:column;gap:clamp(4px,.9vh,8px);min-height:0;min-width:0}
+  .right{display:grid;grid-template-rows:54% 46%;gap:clamp(4px,.9vh,8px);min-height:0;min-width:0}
+
+  .row{display:grid;gap:clamp(3px,.55vw,6px);min-width:0;min-height:0;flex:0 0 auto}
+  .times-row{grid-template-columns:repeat(3,1fr);height:clamp(33px,9.4vh,58px)}
+  .treats-row{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:clamp(44px,8.4vh,66px) clamp(36px,5.7vh,46px);height:auto}
+
+  .step{
+    flex:0 0 auto;display:flex;align-items:center;gap:4px;min-width:0;
+    font-size:clamp(9.8px,1.42vh,12.4px);font-weight:700;color:#9ab1c9;
+    line-height:1;letter-spacing:-.01em;padding:0 2px;white-space:nowrap;
+  }
+  .step .sn{color:#38bdf8;font-size:1.15em;line-height:1;font-weight:400}
+  .phasebanner{
+    flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0;
+    border:1px solid #1d3f5e;border-radius:10px;
+    background:linear-gradient(90deg,rgba(56,189,248,.14),rgba(13,26,44,.92) 60%);
+    padding:clamp(3px,.55vh,5px) clamp(6px,.8vw,10px);
+    font-size:clamp(10px,1.3vh,12.2px);line-height:1.3;color:#dcebf8;
+  }
+  .phasebanner .pb-k{flex:0 0 auto;font-weight:800;color:#7dd3fc;letter-spacing:-.01em;white-space:nowrap}
+  .phasebanner .pb-v{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .btn{
+    min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    border:1px solid var(--line);border-radius:10px;padding:2px 3px;cursor:pointer;overflow:hidden;
+    background:linear-gradient(180deg,#0e1b2d,#0a1422);color:#d8e6f5;
+    transition:border-color .16s,background .16s,box-shadow .16s;
+  }
+  .btn:hover{border-color:#2f5680}
+  .btn:active{transform:scale(.97)}
+  .btn .n{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(11px,1.72vh,15.5px);line-height:1.1;white-space:nowrap}
+  .btn .s{font-size:clamp(8.2px,1.12vh,10.4px);color:#8ba1ba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.2}
+  .btn[aria-pressed="true"]{
+    border-color:#38bdf8;background:linear-gradient(180deg,#12395c,#0b1e34);
+    box-shadow:inset 0 0 0 1px rgba(56,189,248,.35),0 3px 12px rgba(14,165,233,.16);
+  }
+  .btn[aria-pressed="true"] .s{color:#a9ddf8}
+
+  .tbtn{flex-direction:row;justify-content:space-between;gap:4px;padding:0 clamp(5px,.6vw,9px) 0 clamp(6px,.7vw,10px);text-align:left}
+  .tbtn .tn{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
+  .tbtn .n{font-family:'Pretendard',sans-serif;font-weight:700;font-size:clamp(10.2px,1.52vh,13.4px);letter-spacing:-.02em;line-height:1.14;white-space:normal;word-break:keep-all;overflow:hidden}
+  .tbtn .s{display:block;font-size:clamp(8.2px,1.08vh,10.2px);color:#8ba1ba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.25}
+  .tbtn .v{width:clamp(19px,3vh,25px);height:clamp(19px,3vh,25px);border-radius:50%;display:grid;place-items:center;flex:0 0 auto;font-family:'Jua',sans-serif;font-size:clamp(10.6px,1.6vh,14px);line-height:1;border:1.5px solid rgba(148,163,184,.35);background:rgba(255,255,255,.03)}
+  .tbtn .v[data-v="O"]{color:#34d399;border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.10)}
+  .tbtn .v[data-v="T"]{color:#fbbf24;border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.10)}
+  .tbtn .v[data-v="X"]{color:#f87171;border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.10)}
+  .tbtn.warnbtn{grid-column:1 / -1;border-style:dashed;border-color:#4a2a3a;background:linear-gradient(180deg,#1a1220,#120e18)}
+  .tbtn.warnbtn .n{color:#fecdd3}
+  .tbtn.warnbtn .s{color:#b48c9e}
+  .tbtn.warnbtn:hover{border-color:#7c3b4f}
+  .tbtn[aria-pressed="true"] .v{box-shadow:0 0 0 3px rgba(56,189,248,.16)}
+  .tbtn.warnbtn[aria-pressed="true"]{border-color:#f87171;border-style:solid;background:linear-gradient(180deg,#3d1520,#220f16);box-shadow:inset 0 0 0 1px rgba(248,113,113,.35),0 3px 12px rgba(239,68,68,.18)}
+  .tbtn.warnbtn[aria-pressed="true"] .s{color:#fca5a5}
+
+  /* ---------------- verdict ---------------- */
+  .verdict{
+    flex:1 1 auto;min-height:0;max-height:clamp(150px,32vh,300px);margin-top:auto;display:flex;align-items:center;gap:clamp(7px,1.1vw,13px);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;
+    padding:clamp(6px,1.1vh,12px) clamp(8px,1.15vw,14px);
+    background:linear-gradient(180deg,rgba(16,30,50,.96),rgba(9,17,29,.98));
+  }
+  .verdict::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 160px at 0% 50%,var(--tint,rgba(52,211,153,.10)),transparent 70%)}
+  .verdict[data-v="O"]{--tint:rgba(52,211,153,.13)}
+  .verdict[data-v="T"]{--tint:rgba(251,191,36,.13)}
+  .verdict[data-v="X"]{--tint:rgba(248,113,113,.13)}
+  .vb{
+    position:relative;flex:0 0 auto;width:clamp(38px,8.6vh,60px);height:clamp(38px,8.6vh,60px);border-radius:50%;
+    display:grid;place-items:center;font-family:'Jua',sans-serif;font-size:clamp(18px,4.2vh,30px);line-height:1;
+    border:2px solid currentColor;background:rgba(255,255,255,.03);
+  }
+  .verdict[data-v="O"] .vb{color:var(--ok);box-shadow:0 0 0 5px rgba(52,211,153,.09),inset 0 0 18px rgba(52,211,153,.18)}
+  .verdict[data-v="T"] .vb{color:var(--warn);box-shadow:0 0 0 5px rgba(251,191,36,.09),inset 0 0 18px rgba(251,191,36,.18)}
+  .verdict[data-v="X"] .vb{color:var(--bad);box-shadow:0 0 0 5px rgba(248,113,113,.09),inset 0 0 18px rgba(248,113,113,.16)}
+  .vbody{position:relative;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:clamp(2px,.45vh,5px);justify-content:center}
+  .vtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:clamp(9.2px,1.24vh,11.6px);color:#8ea5be;line-height:1.3}
+  .vtop b{color:#dbeafe;font-weight:700}
+  .vtop .dot{width:3px;height:3px;border-radius:50%;background:#3d5876}
+  .vtop .vst{font-weight:800}
+  .verdict[data-v="O"] .vst{color:#6ee7b7}
+  .verdict[data-v="T"] .vst{color:#fcd34d}
+  .verdict[data-v="X"] .vst{color:#fca5a5}
+  .vline{display:flex;gap:5px;font-size:clamp(10.6px,1.47vh,14px);line-height:1.42;color:#e6eef8;word-break:keep-all;overflow:hidden}
+  .vline .k{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:.78em;color:#6fb4dd;padding-top:.28em;letter-spacing:.02em}
+  .vnote{display:flex;align-items:center;gap:4px;font-size:clamp(8.4px,1.1vh,10.2px);color:#7e93ad;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+  .vnote b{color:#9fb2c8;font-weight:700}
+
+  /* ---------------- panels ---------------- */
+  .panel{
+    position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;
+    border:1px solid var(--line);border-radius:14px;padding:clamp(4px,.7vh,7px) clamp(5px,.8vw,10px) clamp(4px,.6vh,6px);
+    background:linear-gradient(180deg,#0b1524,#091120);
+  }
+  .panel-h{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.25}
+  .panel-t{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(10px,1.46vh,13px);color:#dceaf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .panel-s{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0;font-size:clamp(8.4px,1.14vh,10.6px);color:#8ba1ba;white-space:nowrap;overflow:hidden;text-align:right}
+  .panel-s b{color:#cfe0f2;font-weight:700}
+  .panel svg{display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;overflow:hidden}
+
+  /* ---- 무대 전환 탭 / 하단 미니바 푸터 (세로 휴대폰·짧은 가로에서만 표시) ---- */
+  .stage-tabs{display:none;grid-template-columns:1fr 1fr;gap:3px;padding:3px;flex:0 0 auto;min-width:0;
+    border:1px solid var(--line);border-bottom:none;border-radius:13px 13px 0 0;background:#0a1422}
+  .stab{
+    height:31px;border-radius:9px;border:1px solid transparent;background:transparent;cursor:pointer;min-width:0;
+    color:#93aac3;font-weight:700;font-size:12px;letter-spacing:-.01em;white-space:nowrap;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    transition:background .18s,color .18s,border-color .18s,box-shadow .18s;
+  }
+  .stab .si{font-size:13px;line-height:1}
+  .stab em{font-style:normal;font-family:'Jua',sans-serif;font-weight:400;font-size:11.2px;color:#6fb4dd}
+  .stab:active{transform:scale(.98)}
+  .stab[aria-pressed="true"]{
+    background:linear-gradient(180deg,#123a5e,#0c243c);color:#f0f8ff;border-color:#2f74a8;
+    box-shadow:inset 0 0 0 1px rgba(56,189,248,.28),0 2px 10px rgba(14,165,233,.14);
+  }
+  .stab[aria-pressed="true"] em{color:#a9ddf8}
+  .stage-foot{display:none}
+
+  /* ---- 3색 미니 바 (젖산 ≠ 알 배김 원인) ---- */
+  .mbar{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:3px 0 2px;min-width:0}
+  .mb{position:relative;height:16px;border-radius:5px;background:#0a1420;border:1px solid #1b3048;overflow:hidden;min-width:0}
+  .mb i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px 0 0 4px;opacity:.62}
+  .mb.lac i{background:linear-gradient(90deg,#a16207,#fde047)}
+  .mb.pain i{background:linear-gradient(90deg,#be123c,#fb7185)}
+  .mb.heal i{background:linear-gradient(90deg,#047857,#6ee7b7)}
+  .mb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3px;font-size:clamp(8.8px,1.2vh,10.8px);font-weight:700;color:#e6f0fa;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+  .mb span b{font-weight:800}
+  .mb.lac span b{color:#fef08a}.mb.pain span b{color:#fecdd3}.mb.heal span b{color:#a7f3d0}
+
+  /* ---------------- legend ---------------- */
+  .legend{
+    flex:0 0 auto;display:flex;align-items:center;gap:clamp(6px,1vw,14px);overflow:hidden;white-space:nowrap;
+    font-size:clamp(8.2px,1.13vh,10.4px);color:#93a9c2;padding:clamp(1px,.3vh,3px) 1px 0;min-width:0;
+  }
+  .legend .li{display:inline-flex;align-items:center;gap:4px;min-width:0}
+  .legend .dot{width:6.5px;height:6.5px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 5px currentColor}
+  .legend b{color:#cfe0f2;font-weight:700}
+  .legend .st{color:#8ba1ba}
+  @media (max-width:700px){
+    .legend .st{display:none}
+  }
+
+  /* ---------------- FIT 말풍선 ---------------- */
+  .panel-h .phl{display:flex;align-items:center;gap:8px;min-width:0}
+  .vhint{font-size:clamp(8.6px,1.14vh,10.2px);font-weight:700;color:#7dd3fc;white-space:nowrap;letter-spacing:-.01em;border:1px solid rgba(56,189,248,.34);background:rgba(56,189,248,.10);border-radius:999px;padding:1px 7px;line-height:1.25}
+  .tip{
+    position:absolute;left:0;top:0;z-index:25;width:min(272px,calc(100% - 16px));
+    background:linear-gradient(180deg,#10243b,#0a192b);border:1px solid #3f86bd;border-radius:12px;
+    padding:9px 34px 10px 11px;color:#e6f0fa;font-size:clamp(11px,1.48vh,13px);line-height:1.5;word-break:keep-all;
+    box-shadow:0 14px 36px rgba(0,0,0,.6),inset 0 1px 0 rgba(125,211,252,.14);
+    opacity:0;transform:translateY(5px) scale(.98);pointer-events:none;visibility:hidden;
+    transition:opacity .16s,transform .16s,visibility .16s;
+  }
+  .tip.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+  .tip .tiph{display:flex;align-items:center;gap:5px;margin-bottom:3px;flex-wrap:wrap}
+  .tip .tiph i{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 7px currentColor}
+  .tip .tiph b{font-family:'Jua',sans-serif;font-weight:400;font-size:1.14em;letter-spacing:-.01em;color:#f2f9ff}
+  .tip .tiph span{font-size:.78em;font-weight:700;color:#8ea5be}
+  .tip p{margin:0}
+  .tip p b{color:#fff;font-weight:800}
+  .tip .tipx{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:#13273f;color:#c9dbee;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .tip .tipx:active{transform:scale(.94)}
+  #fiberSvg .hot{cursor:pointer;outline:none}
+  #fiberSvg .hot .chip{fill:rgba(56,189,248,.055);stroke:rgba(125,211,252,.38);stroke-width:.8;stroke-dasharray:2.2 1.7;transition:fill .15s,stroke .15s}
+  #fiberSvg .hot:hover .chip,#fiberSvg .hot:focus-visible .chip{fill:rgba(56,189,248,.15);stroke:#7dd3fc;stroke-dasharray:none}
+  #fiberSvg .hot.on .chip{fill:rgba(45,212,191,.20);stroke:#5eead4;stroke-dasharray:none}
+  #fiberSvg .hot .hit{fill:none;pointer-events:all}
+
+  /* ---------------- compare panel ---------------- */
+  .cmp-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:clamp(3px,.6vh,6px);min-width:0}
+  #cmpSvg{flex:0 0 auto;width:100%;height:auto;display:block;border-radius:9px;background:#071120;border:1px solid #1b2f47}
+  .cmp-rows{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(2px,.45vh,5px);min-width:0}
+  .crow{display:grid;grid-template-columns:clamp(46px,4.2vw,62px) 1fr 1fr;gap:clamp(3px,.5vw,6px);align-items:stretch;min-width:0;min-height:0}
+  .crow .ck{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:7px;background:#0e1f34;border:1px solid #23405e;color:#9fc4e6;font-weight:800;font-size:clamp(8.6px,1.12vh,11px);letter-spacing:-.02em;line-height:1.15;word-break:keep-all;padding:1px 2px}
+  .crow .cv{display:flex;align-items:center;min-width:0;border-radius:7px;padding:1px clamp(4px,.5vw,8px);font-size:clamp(9px,1.2vh,12px);line-height:1.25;word-break:keep-all;letter-spacing:-.01em}
+  .crow .cv.d{background:linear-gradient(180deg,rgba(250,204,21,.10),rgba(56,189,248,.06));border:1px solid #2a4a63;color:#dcebf8}
+  .crow .cv.s{background:linear-gradient(180deg,rgba(248,113,113,.12),rgba(159,18,57,.07));border:1px solid #5b2632;color:#fbd9de}
+  .crow .cv b{font-weight:800;color:#fff}
+  .crow .cv i{font-style:normal;font-weight:800;font-size:.86em;opacity:.85;margin-right:3px}
+
+  /* ---------------- modals ---------------- */
+  .modal{position:fixed;inset:0;z-index:70;display:none;padding:clamp(8px,2vh,20px);background:rgba(3,6,11,.76);backdrop-filter:blur(3px)}
+  .modal.on{display:grid;place-items:center}
+  .mbox{
+    width:min(720px,94vw);max-height:min(94dvh,680px);overflow:auto;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(180deg,#0d1a2b,#0a1420);border:1px solid #2b4765;border-radius:16px;
+    padding:clamp(10px,1.8vh,16px) clamp(11px,1.7vw,18px) clamp(11px,1.8vh,16px);
+    box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  .mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:clamp(6px,1.1vh,10px)}
+  .mtitle{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(13px,2.1vh,17px);color:#e9f4ff}
+  .mx{width:clamp(26px,4.6vh,32px);height:clamp(26px,4.6vh,32px);border-radius:50%;border:1px solid var(--line2);background:#101f33;color:#b9cee3;font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+  .mx:active{transform:scale(.94)}
+
+  .sci-lead{font-size:clamp(10.5px,1.46vh,12.6px);color:#a8bdd4;line-height:1.5;margin:0 0 clamp(6px,1vh,9px);word-break:keep-all}
+  .sci-lead b{color:#dbeafe}
+  .myth-tl{width:100%;height:auto;display:block;border-radius:10px;background:#071120;border:1px solid #1b2f47;margin:0 0 clamp(7px,1.1vh,10px)}
+  .sci-grid{display:grid;grid-template-columns:1fr;gap:clamp(5px,.9vh,8px)}
+  @media (min-width:640px){.sci-grid{grid-template-columns:1fr 1fr}}
+  .sci-card{position:relative;border:1px solid #21405f;border-radius:12px;background:linear-gradient(180deg,#0e1e33,#0a1626);padding:clamp(7px,1.1vh,10px) clamp(8px,1vw,11px) clamp(7px,1.1vh,10px) clamp(38px,3.8vw,44px);--sc:#38bdf8}
+  .sci-card[data-k="0"]{--sc:#fbbf24;border-color:#57431a}
+  .sci-card[data-k="1"]{--sc:#fb7185;border-color:#5b2632}
+  .sci-card[data-k="2"]{--sc:#38bdf8;border-color:#1f4a66}
+  .sci-card[data-k="3"]{--sc:#c4b5fd;border-color:#3b3463}
+  .sci-card[data-k="4"]{--sc:#f472b6;border-color:#5b2a44}
+  .sci-card[data-k="5"]{--sc:#2dd4bf;border-color:#1b544e}
+  .sci-card .no{position:absolute;left:clamp(8px,1vw,11px);top:clamp(7px,1.1vh,10px);width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-family:'Jua',sans-serif;font-size:12.5px;line-height:1;color:#06121d;background:var(--sc)}
+  .sci-card .tm{display:block;font-size:clamp(9.2px,1.24vh,10.8px);font-weight:800;color:var(--sc);letter-spacing:.01em;margin-bottom:1px}
+  .sci-card h4{margin:0 0 3px;font-size:clamp(11.6px,1.6vh,14.2px);font-weight:800;color:#f0f7ff;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
+  .sci-card p{margin:0;font-size:clamp(10.2px,1.4vh,12.2px);line-height:1.5;color:#c6d7e8;word-break:keep-all}
+  .sci-card p b{color:#fff;font-weight:800}
+  .sci-foot{margin:clamp(7px,1vh,9px) 0 0;font-size:clamp(9.4px,1.26vh,11px);color:#8ea5be;line-height:1.5;word-break:keep-all}
+
+  .disc{display:flex;gap:9px;border:1px solid #6b4d12;background:linear-gradient(180deg,#251c09,#181308);border-radius:12px;padding:clamp(8px,1.2vh,12px) clamp(9px,1.2vw,13px);font-size:clamp(10.4px,1.42vh,12.6px);line-height:1.55;color:#fbe8bf;word-break:keep-all}
+  .disc.red{border-color:#7a2434;background:linear-gradient(180deg,#2b1118,#1a0c12);color:#fde0e0}
+  .disc .di{flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:#fbbf24;color:#3a2703;display:grid;place-items:center;font-weight:800;font-size:12px;margin-top:1px}
+  .disc.red .di{background:#f87171;color:#3a0a0a}
+  .disc b{color:#fff6dd}
+  .disc.red b{color:#fff}
+  .disc ul{margin:6px 0 0;padding-left:15px;display:grid;gap:3px}
+  .disc li{line-height:1.5}
+
+  .sig-lead{font-size:clamp(10.4px,1.44vh,12.4px);color:#a8bdd4;line-height:1.5;margin:clamp(7px,1.1vh,10px) 0 clamp(5px,.8vh,7px);word-break:keep-all}
+  .sig-lead b{color:#dbeafe}
+  .sig-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4px,.7vh,6px)}
+  .sig-item{
+    width:100%;display:flex;gap:8px;align-items:flex-start;text-align:left;cursor:pointer;
+    border:1px solid #1f3550;border-radius:10px;background:#0c1827;padding:clamp(6px,.9vh,9px) clamp(7px,.9vw,11px);
+    font-size:clamp(10.2px,1.4vh,12.4px);line-height:1.45;color:#dae7f4;word-break:keep-all;
+  }
+  .sig-item:hover{border-color:#2f5680}
+  .sig-item .bx{
+    flex:0 0 auto;width:16px;height:16px;border-radius:5px;border:1.5px solid #3c5a7c;background:#0a1420;
+    display:grid;place-items:center;font-size:11px;color:transparent;margin-top:1px;
+  }
+  .sig-item .tx b{color:#fecdd3;font-weight:800;display:block;font-size:1.02em}
+  .sig-item .tx span{color:#9fb2c8;font-size:.92em}
+  .sig-item[aria-checked="true"]{border-color:#b91c1c;background:#210f14}
+  .sig-item[aria-checked="true"] .bx{background:#f87171;border-color:#f87171;color:#3a0a0a}
+  .sig-item[aria-checked="true"] .tx span{color:#fecaca}
+  .sig-foot{margin-top:clamp(7px,1.1vh,10px);font-size:clamp(9.8px,1.32vh,11.6px);color:#8ea5be;line-height:1.5;word-break:keep-all}
+  .sig-count{font-weight:800;color:#94a3b8}
+  .sig-count.on{color:#f87171}
+
+  /* ---------------- portrait phone: 무대 카드 단일 표시 ---------------- */
+  @media (orientation:portrait) and (max-width:900px){
+    .hd{height:36px;padding:0 9px;gap:5px}
+    .brand .bi{font-size:14px}
+    .brand .bt{font-size:13px}
+    .hbtn{height:28px;padding:0 8px;font-size:10.4px;gap:3px}
+    .hbtn .hi{font-size:10.5px}
+    .hbtn .hl{display:none}
+    .dash{
+      display:flex;flex-direction:column;gap:3px;
+      gap:clamp(3px,calc(3px + (100dvh - 740px) * .045),7px);
+      padding:4px 9px calc(4px + env(safe-area-inset-bottom));
+      overflow-y:auto;-webkit-overflow-scrolling:touch;
+    }
+    .left,.right{display:contents}
+    .stage-tabs{order:1;display:grid}
+    .right .panel{order:2;flex:0 0 auto;height:292px;height:clamp(250px,calc(100dvh - 448px),305px);min-height:0;padding:2px 7px 3px;border-radius:0;border-top:none}
+    body[data-stage="cmp"] .right .panel{height:clamp(266px,calc(100dvh - 408px),344px)}
+    .right .panel .panel-h{justify-content:space-between;padding:1px 2px 0;gap:6px}
+    .right .panel .panel-t{display:none}
+    .right .panel .vhint{font-size:9.4px;padding:0 6px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    body[data-stage="fiber"] #panelCmp,body[data-stage="cmp"] #panelFiber{display:none}
+    .stage-foot{
+      order:3;display:flex;flex-direction:column;gap:2px;flex:0 0 auto;min-width:0;
+      border:1px solid var(--line);border-top:none;border-radius:0 0 13px 13px;
+      padding:3px 8px 4px;background:linear-gradient(180deg,#0b1524,#091120);
+    }
+    body[data-stage="cmp"] .stage-foot{display:none}
+    .stage-foot .mbar{margin:0}
+    .stage-foot .legend{padding:0}
+    .stage-foot .legend .st{display:inline}
+
+    #step1{order:4}
+    .times-row{order:5;height:40px;height:clamp(40px,calc(40px + (100dvh - 740px) * .04),45px)}
+    .phasebanner{order:6;padding:2px 8px;font-size:11px;gap:5px;border-radius:9px}
+    #step2{order:7}
+    .treats-row{order:8;height:auto;grid-template-rows:42px 34px;grid-template-rows:clamp(42px,calc(42px + (100dvh - 740px) * .045),47px) clamp(34px,calc(34px + (100dvh - 740px) * .04),39px);gap:4px}
+    .verdict{order:9;flex:1 0 auto;max-height:150px;padding:4px 9px;gap:8px;border-radius:12px}
+
+    .step{font-size:10.6px;gap:3px;padding:0 1px}
+    .vb{width:36px;height:36px;font-size:17px}
+    .vbody{gap:2px}
+    .vtop{font-size:10.4px;gap:5px}
+    .vline{font-size:clamp(12px,3.28vw,14px);line-height:1.34;overflow:visible}
+    .vnote{font-size:9px}
+    .panel-s{font-size:9.4px;gap:5px}
+    .btn{border-radius:9px;padding:2px 2px}
+    .btn .n{font-size:13px}
+    .btn .s{font-size:9.2px}
+    .tbtn{padding:0 5px 0 7px;gap:4px}
+    .tbtn .n{font-size:12px}
+    .tbtn .s{font-size:9px}
+    .tbtn .v{width:20px;height:20px;font-size:11.8px}
+    .mbar{margin:0}
+    .mb{height:16px}
+    .mb span{font-size:9.6px}
+    .legend{font-size:8.8px;gap:4px}
+    .legend .li{gap:3px}
+    .legend .dot{width:5px;height:5px}
+    .crow{grid-template-columns:46px 1fr 1fr;gap:3px}
+    .crow .cv{font-size:9.4px;padding:1px 4px}
+    .crow .ck{font-size:8.8px}
+    .crow .cv i{display:none}
+  }
+  @media (orientation:portrait) and (max-width:430px){
+    .hd{padding:0 7px;gap:4px}
+    .brand{gap:4px}
+    .brand .bi{font-size:13px}
+    .brand .bt{font-size:12.6px}
+    .hbtn{padding:0 5px;font-size:9.6px;gap:2px}
+  }
+  @media (orientation:portrait) and (max-width:379px){
+    .hd{padding:0 5px;gap:3px}
+    .brand .bt{font-size:12px}
+    .hbtn{padding:0 4px;font-size:9.4px;gap:2px}
+    .hbtn.link{padding:0 5px}
+    .phasebanner{font-size:10.2px}
+    .tbtn .n{font-size:11.4px}
+    .legend{font-size:8.2px;gap:3px}
+    .legend .li{gap:2.5px}
+  }
+
+  /* ---------------- 가로(짧은 높이): 탭으로 무대 전환 ---------------- */
+  @media (orientation:landscape) and (max-height:520px){
+    .hd{height:32px}
+    .stage-tabs{display:grid}
+    .stab{height:28px;font-size:11.4px}
+    .right{display:flex;flex-direction:column;gap:3px}
+    .right .panel{flex:1 1 auto;min-height:0;border-top:none;border-radius:0 0 13px 13px;padding:2px 8px 3px}
+    body[data-stage="fiber"] #panelCmp,body[data-stage="cmp"] #panelFiber{display:none}
+    .right .panel .panel-t{display:none}
+    .right .panel .panel-h{padding:1px 2px 0}
+    .times-row{height:clamp(30px,9.6vh,42px)}
+    .treats-row{grid-template-rows:clamp(34px,10vh,46px) clamp(28px,8vh,36px)}
+    .btn .n{font-size:clamp(10.5px,3.1vh,13px)}
+    .tbtn .n{font-size:clamp(10px,2.9vh,12px)}
+    .verdict .vnote{display:none}
+    .phasebanner{font-size:clamp(9.6px,2.7vh,11.4px);padding:2px 8px}
+    .step{font-size:clamp(9.4px,2.6vh,11.2px)}
+    .vline{font-size:clamp(10.6px,3vh,13.4px)}
+    .vtop{font-size:clamp(9.2px,2.6vh,11.2px)}
+    #cmpSvg{max-height:46%}
+    .crow .cv{font-size:clamp(8.8px,2.4vh,11px)}
+    .crow .ck{font-size:clamp(8.4px,2.2vh,10.4px)}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hd">
+    <div class="brand"><span class="bi">💪</span><span class="bt">알 배김 랩</span><span class="bs">근육통·회복</span></div>
+    <span class="sp"></span>
+    <span class="hnote">일반 정보이며 의학적 진료를 대신하지 않습니다</span>
+    <button class="hbtn myth" type="button" id="btnMyth"><span class="hi">🔬</span><span class="hf">오해와 진실</span><span class="hs">오해</span></button>
+    <button class="hbtn red" type="button" id="btnRed"><span class="hi">🩺</span><span class="hf">위험 신호</span><span class="hs">위험</span></button>
+    <a class="hbtn link" id="btnEp1" href="https://pjk5411.github.io/sports-injury-lab/" target="_blank" rel="noopener"><span class="hf">1편 부상랩</span><span class="hs">1편</span></a>
+    <button class="hbtn full" type="button" id="btnFull" aria-label="전체화면" aria-pressed="false" title="전체화면"><span class="hi" id="btnFullIcon">⛶</span><span class="hl" id="btnFullLbl">전체화면</span></button>
+    <button class="hbtn warn" type="button" id="btnInfo" aria-label="참고 안내"><span class="hi">ⓘ</span><span class="hl">참고 안내</span></button>
+  </header>
+
+  <main class="dash">
+    <section class="left" aria-label="시기·처치 선택과 판정">
+      <div class="step" id="step1"><span class="sn">①</span>지금 어느 시기인가요?</div>
+      <div class="row times-row" id="times" role="group" aria-label="시기 선택"></div>
+      <div class="phasebanner" id="phaseBanner" aria-live="polite"><span class="pb-k">지금 내 근육 상태:</span><span class="pb-v" id="vL2"></span></div>
+      <div class="step" id="step2"><span class="sn">②</span>어떤 처치를 해볼까요?</div>
+      <div class="row treats-row" id="treats" role="group" aria-label="처치 선택"></div>
+
+      <div class="verdict" id="verdict" data-v="T" aria-live="polite">
+        <div class="vb" id="vBadge">△</div>
+        <div class="vbody">
+          <div class="vtop"><b id="vPhase">운동 직후 · 0~2h</b><span class="dot"></span><span id="vTreat">처치 없음</span><span class="vst" id="vState">주의 △</span></div>
+          <div class="vline"><span class="k">01</span><span id="vL1"></span></div>
+          <div class="vnote">ⓘ <span>일반 정보이며 <b>의학적 진료를 대신하지 않습니다</b></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right" aria-label="근섬유 확대 모션과 알 배김·삐끗 비교">
+      <div class="stage-tabs" role="group" aria-label="무대 전환">
+        <button class="stab" type="button" id="tabFiber" aria-pressed="true" aria-controls="panelFiber"><span class="si">🔬</span>근섬유 확대</button>
+        <button class="stab" type="button" id="tabCmp" aria-pressed="false" aria-controls="panelCmp"><span class="si">⚖️</span>알 배김 vs 삐끗</button>
+      </div>
+      <div class="panel panel-fiber" id="panelFiber">
+        <div class="panel-h"><span class="phl"><span class="panel-t">근섬유·근원섬유 확대</span><span class="vhint">이름을 눌러 원리 보기</span></span><span class="panel-s" id="fiberSub">젖산 <b>86%</b> · 통증 <b>18%</b></span></div>
+        <svg id="fiberSvg" viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="근섬유를 확대한 모식도. 위쪽 모세혈관, 가운데 근섬유와 근원섬유 마디(Z선·액틴·마이오신), 아래 통증 신경 말단이 있고, 시기와 처치에 따라 젖산 청소·백혈구 수리·초과회복 모션이 바뀝니다">
+          <defs>
+            <linearGradient id="fbBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0b1a2c"/><stop offset=".55" stop-color="#0a1526"/><stop offset="1" stop-color="#07111e"/>
+            </linearGradient>
+            <linearGradient id="capLumenG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#35080f"/><stop offset=".45" stop-color="#5d1224"/><stop offset="1" stop-color="#35080f"/>
+            </linearGradient>
+            <linearGradient id="capWallG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbcfe8" stop-opacity=".95"/><stop offset=".55" stop-color="#f472b6" stop-opacity=".8"/><stop offset="1" stop-color="#9d174d" stop-opacity=".92"/>
+            </linearGradient>
+            <radialGradient id="rbcG" cx=".38" cy=".32" r=".8">
+              <stop offset="0" stop-color="#fca5a5"/><stop offset=".55" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/>
+            </radialGradient>
+            <linearGradient id="fiberG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f2a2a2"/><stop offset=".14" stop-color="#db6c6c"/><stop offset=".46" stop-color="#b93d3d"/><stop offset=".8" stop-color="#842222"/><stop offset="1" stop-color="#5c1717"/>
+            </linearGradient>
+            <linearGradient id="fiberShadeG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset=".35" stop-color="#1c0505" stop-opacity="0"/><stop offset=".78" stop-color="#1c0505" stop-opacity=".22"/><stop offset="1" stop-color="#120303" stop-opacity=".42"/>
+            </linearGradient>
+            <linearGradient id="nbrG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a33a3a"/><stop offset=".5" stop-color="#7c2828"/><stop offset="1" stop-color="#4a1414"/>
+            </linearGradient>
+            <linearGradient id="sarcoG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2e0e18"/><stop offset=".5" stop-color="#1c0811"/><stop offset="1" stop-color="#280c15"/>
+            </linearGradient>
+            <linearGradient id="myosinG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#e11d48"/><stop offset="1" stop-color="#9f1239"/>
+            </linearGradient>
+            <radialGradient id="lactG" cx=".4" cy=".35" r=".8">
+              <stop offset="0" stop-color="#fefce8"/><stop offset=".55" stop-color="#fde047"/><stop offset="1" stop-color="#ca8a04"/>
+            </radialGradient>
+            <radialGradient id="wbcG" cx=".38" cy=".32" r=".85">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".68" stop-color="#f1f5f9"/><stop offset="1" stop-color="#c7d2fe"/>
+            </radialGradient>
+            <radialGradient id="satG" cx=".4" cy=".35" r=".85">
+              <stop offset="0" stop-color="#f3e8ff"/><stop offset=".55" stop-color="#c084fc"/><stop offset="1" stop-color="#7e22ce"/>
+            </radialGradient>
+            <radialGradient id="edemaG" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#e0f2fe" stop-opacity=".52"/><stop offset=".42" stop-color="#7dd3fc" stop-opacity=".3"/><stop offset=".78" stop-color="#38bdf8" stop-opacity=".12"/><stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="heatG" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffd0a8" stop-opacity=".5"/><stop offset=".45" stop-color="#fb923c" stop-opacity=".26"/><stop offset="1" stop-color="#ea580c" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="healGrad" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#a7f3d0" stop-opacity=".34"/><stop offset=".5" stop-color="#34d399" stop-opacity=".16"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="adipG" cx=".4" cy=".35" r=".8">
+              <stop offset="0" stop-color="#fef3c7" stop-opacity=".5"/><stop offset=".7" stop-color="#fbbf24" stop-opacity=".3"/><stop offset="1" stop-color="#b45309" stop-opacity=".25"/>
+            </radialGradient>
+            <pattern id="striaP" width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M4 0 L4 8" stroke="#ffd6d6" stroke-width="1.15" opacity=".34"/>
+              <path d="M0 4 L8 4" stroke="#7f1d1d" stroke-width=".5" opacity=".28"/>
+            </pattern>
+            <pattern id="striaP2" width="9" height="9" patternUnits="userSpaceOnUse">
+              <path d="M4.5 0 L4.5 9" stroke="#fca5a5" stroke-width="1" opacity=".26"/>
+            </pattern>
+            <clipPath id="winClip"><rect x="58" y="104" width="324" height="64" rx="9"/></clipPath>
+            <clipPath id="lumClip"><rect x="-6" y="29" width="452" height="18" rx="9"/></clipPath>
+            <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="tinyGlow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <style>
+              #fiberSvg .ct{font-family:'Pretendard',sans-serif;font-size:9.8px;font-weight:800;letter-spacing:-.01em;paint-order:stroke;stroke:#08101c;stroke-width:2.8px;stroke-linejoin:round}
+              #fiberSvg .vlead{fill:none;stroke:#9fb6cf;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;opacity:.82}
+              #fiberSvg .pcap{font-family:'Pretendard',sans-serif;font-size:10.4px;font-weight:800;paint-order:stroke;stroke:#08101c;stroke-width:2.4px;stroke-linejoin:round;letter-spacing:-.01em}
+              #fiberSvg .zline{fill:none;stroke:#f1f5f9;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#tinyGlow)}
+              #fiberSvg .zshadow{fill:none;stroke:#020617;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+              #fiberSvg .actin{fill:none;stroke:#7dd3fc;stroke-width:1.55;stroke-linecap:round;stroke-dasharray:2.6 1.15;opacity:.95}
+              #fiberSvg .myo{fill:none;stroke:url(#myosinG);stroke-width:1.9;stroke-linecap:round}
+              #fiberSvg .myoh{fill:none;stroke:#fda4af;stroke-width:3;stroke-linecap:round;stroke-dasharray:1.25 4.2;opacity:.72}
+              #fiberSvg .mline{stroke:#94a3b8;stroke-width:1.1;opacity:.5;stroke-linecap:round}
+              #fiberSvg .crack{fill:none;stroke:#fff7ed;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#tinyGlow)}
+              #fiberSvg .crackH{fill:none;stroke:#f43f5e;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;opacity:.4;filter:url(#softGlow)}
+              #fiberSvg .nb{fill:#fde047;stroke:#b45309;stroke-width:.8}
+              #fiberSvg .npath{fill:none;stroke:#f59e0b;stroke-linecap:round;stroke-linejoin:round}
+              #fiberSvg .ncore{fill:none;stroke:#fde68a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+            </style>
+          </defs>
+
+          <!-- 배경 -->
+          <rect x="0" y="0" width="440" height="260" fill="url(#fbBg)"/>
+          <ellipse cx="220" cy="136" rx="250" ry="110" fill="#1d4ed8" opacity=".07"/>
+
+          <!-- 조직 사이 결체조직 · 지방세포 -->
+          <g opacity=".55" fill="none" stroke="#7e93ad" stroke-width=".9" stroke-linecap="round">
+            <path d="M0 66 C60 60 120 72 180 66 S300 60 440 68" opacity=".22"/>
+            <path d="M0 86 C70 82 140 90 210 86 S350 80 440 86" opacity=".18"/>
+            <path d="M0 190 C80 186 160 196 240 190 S380 184 440 190" opacity=".2"/>
+            <path d="M0 243 C90 238 180 247 270 241 S390 238 440 243" opacity=".16"/>
+          </g>
+          <g stroke="#f59e0b" stroke-opacity=".38" stroke-width=".7">
+            <ellipse cx="70" cy="64" rx="6.5" ry="4.6" fill="url(#adipG)"/>
+            <ellipse cx="82" cy="72" rx="5.5" ry="4" fill="url(#adipG)"/>
+            <ellipse cx="60" cy="73" rx="4.6" ry="3.4" fill="url(#adipG)"/>
+            <ellipse cx="372" cy="63" rx="6" ry="4.4" fill="url(#adipG)"/>
+            <ellipse cx="360" cy="72" rx="5" ry="3.6" fill="url(#adipG)"/>
+            <ellipse cx="384" cy="71" rx="4.4" ry="3.2" fill="url(#adipG)"/>
+          </g>
+
+          <!-- 이웃 근섬유(근다발 맥락) -->
+          <g opacity=".82">
+            <path d="M16 214 C16 202 40 196 88 195 C140 194 180 195 220 195 C260 195 300 194 352 195 C400 196 424 202 424 214 C424 226 400 232 352 233 C300 234 260 233 220 233 C180 233 140 234 88 233 C40 232 16 226 16 214 Z" fill="url(#nbrG)" stroke="#5b1616" stroke-width="1.1"/>
+            <path d="M16 214 C16 202 40 196 88 195 C140 194 180 195 220 195 C260 195 300 194 352 195 C400 196 424 202 424 214 C424 226 400 232 352 233 C300 234 260 233 220 233 C180 233 140 234 88 233 C40 232 16 226 16 214 Z" fill="url(#striaP2)"/>
+            <path d="M30 208 C70 199 130 197 200 197 C270 197 340 199 396 208" fill="none" stroke="#fecaca" stroke-width="1.2" opacity=".22"/>
+            <ellipse cx="128" cy="200" rx="10" ry="2.6" fill="#c4b5fd" opacity=".55"/>
+            <ellipse cx="300" cy="228" rx="10" ry="2.6" fill="#c4b5fd" opacity=".5"/>
+            <ellipse cx="372" cy="203" rx="8" ry="2.2" fill="#c4b5fd" opacity=".45"/>
+          </g>
+
+          <!-- 모세혈관 -->
+          <g id="capG">
+            <path d="M-6 30 C80 27 160 30 230 30 C300 30 370 27 446 29 L446 45 C370 47 300 48 230 47 C160 46 80 44 -6 46 Z" fill="url(#capLumenG)"/>
+            <path d="M-6 24 C80 21 160 24 230 24 C300 24 370 21 446 23 L446 30 C370 28 300 31 230 30 C160 29 80 27 -6 30 Z" fill="url(#capWallG)"/>
+            <path d="M-6 45 C80 43 160 46 230 46 C250 46 270 46.5 288 46.5 L288 53 C270 53 250 52 230 52 C160 52 80 50 -6 52 Z" fill="url(#capWallG)"/>
+            <path d="M308 46.5 C340 46.5 380 45 446 44 L446 51 C380 52 340 53 308 53 Z" fill="url(#capWallG)"/>
+            <path d="M288 46.5 L288 53 M308 46.5 L308 53" stroke="#fbcfe8" stroke-width="1.2" opacity=".7"/>
+            <ellipse cx="72" cy="25.4" rx="8" ry="2.1" fill="#fdf2f8" opacity=".8"/>
+            <ellipse cx="176" cy="25.6" rx="7" ry="1.9" fill="#fdf2f8" opacity=".7"/>
+            <ellipse cx="330" cy="24.4" rx="7" ry="1.9" fill="#fdf2f8" opacity=".7"/>
+            <ellipse cx="128" cy="50.6" rx="8" ry="2" fill="#fdf2f8" opacity=".7"/>
+            <ellipse cx="238" cy="50.4" rx="7" ry="1.9" fill="#fdf2f8" opacity=".65"/>
+            <ellipse cx="372" cy="49.6" rx="7" ry="1.9" fill="#fdf2f8" opacity=".65"/>
+            <path d="M-6 31.5 C80 28.5 160 31.5 230 31.5 C300 31.5 370 28.5 446 30.5" fill="none" stroke="#fecdd3" stroke-width=".9" opacity=".35"/>
+            <g clip-path="url(#lumClip)">
+              <g id="rbcLayer"></g>
+            </g>
+          </g>
+
+          <!-- 주인공 근섬유 -->
+          <g id="fiberBody">
+            <path d="M8 136 C8 117 36 99 86 93 C132 88 174 87 220 87 C266 87 308 88 354 93 C404 99 432 117 432 136 C432 155 404 173 354 179 C308 184 266 185 220 185 C174 185 132 184 86 179 C36 173 8 155 8 136 Z" fill="url(#fiberG)" stroke="#6b1a1a" stroke-width="1.3"/>
+            <path d="M8 136 C8 117 36 99 86 93 C132 88 174 87 220 87 C266 87 308 88 354 93 C404 99 432 117 432 136 C432 155 404 173 354 179 C308 184 266 185 220 185 C174 185 132 184 86 179 C36 173 8 155 8 136 Z" fill="url(#striaP)" opacity=".8"/>
+            <path d="M8 136 C8 117 36 99 86 93 C132 88 174 87 220 87 C266 87 308 88 354 93 C404 99 432 117 432 136 C432 155 404 173 354 179 C308 184 266 185 220 185 C174 185 132 184 86 179 C36 173 8 155 8 136 Z" fill="url(#fiberShadeG)"/>
+            <path d="M28 121 C60 104 120 96 190 94 C250 92 310 95 360 100 C390 103 410 110 420 118" fill="none" stroke="#ffe1e1" stroke-width="2.2" opacity=".3" stroke-linecap="round"/>
+            <path d="M30 153 C70 172 130 179 200 181 C270 182 340 176 400 158" fill="none" stroke="#3f0d0d" stroke-width="2" opacity=".38" stroke-linecap="round"/>
+            <path d="M30 118 C100 112 180 116 250 114 S380 118 416 124" fill="none" stroke="#ffd0d0" stroke-width=".8" opacity=".2"/>
+            <g fill="#c4b5fd" opacity=".6">
+              <ellipse cx="118" cy="97" rx="11" ry="3" transform="rotate(-4 118 97)"/>
+              <ellipse cx="300" cy="95" rx="10" ry="2.8" transform="rotate(3 300 95)"/>
+              <ellipse cx="368" cy="101" rx="9" ry="2.6" transform="rotate(7 368 101)"/>
+              <ellipse cx="150" cy="177" rx="10" ry="2.8" transform="rotate(4 150 177)"/>
+              <ellipse cx="330" cy="175" rx="10" ry="2.8" transform="rotate(-5 330 175)"/>
+            </g>
+          </g>
+
+          <!-- 부기 · 온기 · 회복 발광(근섬유 위) -->
+          <g id="edemaLayer" opacity="0">
+            <ellipse cx="220" cy="136" rx="134" ry="56" fill="url(#edemaG)"/>
+            <ellipse cx="148" cy="177" rx="9" ry="6" fill="#bae6fd" opacity=".5"/>
+            <ellipse cx="308" cy="90" rx="7" ry="5" fill="#bae6fd" opacity=".45"/>
+            <ellipse cx="332" cy="175" rx="6" ry="4.5" fill="#bae6fd" opacity=".42"/>
+            <ellipse cx="112" cy="92" rx="5" ry="3.6" fill="#bae6fd" opacity=".38"/>
+          </g>
+          <ellipse id="warmLayer" cx="220" cy="136" rx="152" ry="68" fill="url(#heatG)" opacity="0"/>
+          <ellipse id="healLayer" cx="220" cy="136" rx="170" ry="70" fill="url(#healGrad)" opacity="0"/>
+          <path id="healRim" d="M8 136 C8 117 36 99 86 93 C132 88 174 87 220 87 C266 87 308 88 354 93 C404 99 432 117 432 136 C432 155 404 173 354 179 C308 184 266 185 220 185 C174 185 132 184 86 179 C36 173 8 155 8 136 Z" fill="none" stroke="#6ee7b7" stroke-width="2.4" opacity="0" filter="url(#softGlow)"/>
+
+          <!-- 근원섬유 절단면 창 -->
+          <g clip-path="url(#winClip)">
+            <rect x="58" y="104" width="324" height="64" fill="url(#sarcoG)"/>
+            <g id="myoLayer"></g>
+            <g id="dmgLayer"></g>
+          </g>
+          <rect x="58" y="104" width="324" height="64" rx="9" fill="none" stroke="#f59e0b" stroke-width="1.4" opacity=".95"/>
+          <rect x="60.6" y="106.6" width="318.8" height="58.8" rx="7" fill="none" stroke="#fde68a" stroke-width=".5" opacity=".35"/>
+          <path d="M66 104 L66 96 M76 104 L76 100 M374 104 L374 100 M384 104 L384 96" stroke="#f59e0b" stroke-width="1.1" opacity=".6"/>
+
+          <!-- 젖산 청소 입자 · 백혈구 유주 -->
+          <g id="lactLayer"></g>
+          <g id="wbcLayer"></g>
+
+          <!-- 위성세포 · 수리 세포 · 반짝임 -->
+          <g id="satLayer"></g>
+          <g id="repairLayer"></g>
+          <g id="sparkLayer"></g>
+
+          <!-- 통증 신경 말단 -->
+          <g id="nerveG">
+            <g stroke="#3a1d02" stroke-width="4.4" fill="none" stroke-linecap="round" opacity=".55">
+              <path d="M446 228 C412 222 374 214 338 199 C314 189 296 183 274 179 C238 190 192 191 152 184"/>
+            </g>
+            <path class="npath" stroke-width="2.8" d="M446 228 C412 222 374 214 338 199 C314 189 296 183 274 179"/>
+            <path class="npath" stroke-width="2.6" d="M274 179 C262 177 252 174 240 174"/>
+            <path class="npath" stroke-width="2.2" d="M274 179 C262 184 250 186 236 183"/>
+            <path class="npath" stroke-width="2.4" d="M338 199 C322 191 312 181 304 172"/>
+            <path class="npath" stroke-width="2.2" d="M274 179 C238 190 192 191 152 184"/>
+            <path class="npath" stroke-width="1.6" d="M338 199 C350 196 360 190 368 182"/>
+            <g class="ncore">
+              <path stroke-width="1.1" d="M446 228 C412 222 374 214 338 199 C314 189 296 183 274 179"/>
+              <path stroke-width="1" d="M274 179 C262 177 252 174 240 174"/>
+              <path stroke-width=".9" d="M274 179 C262 184 250 186 236 183"/>
+              <path stroke-width=".95" d="M338 199 C322 191 312 181 304 172"/>
+              <path stroke-width=".9" d="M274 179 C238 190 192 191 152 184"/>
+            </g>
+            <g stroke="#fbbf24" stroke-width="1.1" fill="none" stroke-linecap="round">
+              <path d="M240 174 l-4 -4 M240 174 l3 -5 M236 183 l-4 -3 M236 183 l2 -5 M304 172 l-4 -4 M304 172 l4 -4 M152 184 l-4 -4 M152 184 l2 -5 M368 182 l-3 -4 M368 182 l4 -3"/>
+            </g>
+            <ellipse cx="404" cy="220" rx="9" ry="3.4" fill="#92400e" opacity=".55" transform="rotate(14 404 220)"/>
+            <g id="nerveEnds">
+              <circle class="nb" cx="240" cy="174" r="2.6"/>
+              <circle class="nb" cx="236" cy="183" r="2.4"/>
+              <circle class="nb" cx="304" cy="172" r="2.5"/>
+              <circle class="nb" cx="152" cy="184" r="2.4"/>
+              <circle class="nb" cx="368" cy="182" r="2.2"/>
+            </g>
+          </g>
+          <g id="painRings"></g>
+
+          <!-- 시기 캡션 -->
+          <g id="phaseCap">
+            <rect id="phaseCapBg" x="126" y="2" width="188" height="17" rx="8.5" fill="rgba(250,204,21,.12)" stroke="#a16207" stroke-width="1"/>
+            <text id="phaseCapT" class="pcap" x="220" y="14" text-anchor="middle" fill="#fde68a">젖산은 1~2시간이면 거의 빠져요!</text>
+          </g>
+
+          <!-- 안내선 -->
+          <g>
+            <path class="vlead" d="M58 19 L104 30"/><circle cx="104" cy="30" r="1.8" fill="#9fb6cf"/>
+            <path class="vlead" d="M72 83 L78 110"/><circle cx="78" cy="110" r="1.8" fill="#9fb6cf"/>
+            <path class="vlead" d="M372 83 L312 74"/><circle cx="312" cy="74" r="1.8" fill="#9fb6cf"/>
+            <path class="vlead" d="M402 19 L404 100"/><circle cx="404" cy="100" r="1.8" fill="#9fb6cf"/>
+            <path class="vlead" d="M142 241 L198 170"/><circle cx="198" cy="170" r="1.8" fill="#9fb6cf"/>
+            <path class="vlead" d="M396 241 L352 204"/><circle cx="352" cy="204" r="1.8" fill="#9fb6cf"/>
+          </g>
+
+          <!-- 터치 말풍선 칩 -->
+          <g class="hot" data-info="fiber" id="hotFiber" tabindex="0" role="button" aria-label="근섬유 액틴·마이오신 — 원리 보기">
+            <rect class="chip" rx="5"/><rect class="hit" rx="6" pointer-events="all"/>
+            <text class="ct" fill="#bae6fd" x="12" y="78">근섬유(액틴·마이오신)</text>
+          </g>
+          <g class="hot" data-info="lactate" id="hotLact" tabindex="0" role="button" aria-label="젖산 1~2시간 청소 — 원리 보기">
+            <rect class="chip" rx="5"/><rect class="hit" rx="6" pointer-events="all"/>
+            <text class="ct" fill="#fef08a" x="12" y="14">젖산(1~2h 청소)</text>
+          </g>
+          <g class="hot" data-info="wbc" id="hotWbc" tabindex="0" role="button" aria-label="백혈구·수리 세포 — 원리 보기">
+            <rect class="chip" rx="5"/><rect class="hit" rx="6" pointer-events="all"/>
+            <text class="ct" fill="#f1f5f9" x="428" y="78" text-anchor="end">백혈구·수리</text>
+          </g>
+          <g class="hot" data-info="super" id="hotSuper" tabindex="0" role="button" aria-label="초과회복 — 원리 보기">
+            <rect class="chip" rx="5"/><rect class="hit" rx="6" pointer-events="all"/>
+            <text class="ct" fill="#a7f3d0" x="428" y="14" text-anchor="end">초과회복</text>
+          </g>
+          <g class="hot" data-info="damage" id="hotDmg" tabindex="0" role="button" aria-label="미세 손상 — 원리 보기">
+            <rect class="chip" rx="5"/><rect class="hit" rx="6" pointer-events="all"/>
+            <text class="ct" fill="#fecdd3" x="114" y="253">미세 손상</text>
+          </g>
+          <g class="hot" data-info="nerve" id="hotNerve" tabindex="0" role="button" aria-label="통증 신경 — 원리 보기">
+            <rect class="chip" rx="5"/><rect class="hit" rx="6" pointer-events="all"/>
+            <text class="ct" fill="#fde68a" x="428" y="253" text-anchor="end">통증 신경</text>
+          </g>
+        </svg>
+        <div class="tip" id="fTip" role="dialog" aria-modal="false" aria-labelledby="fTipT" aria-hidden="true">
+          <button class="tipx" id="fTipX" type="button" aria-label="닫기">✕</button>
+          <div class="tiph"><i id="fTipDot"></i><b id="fTipT"></b><span id="fTipS"></span></div>
+          <p id="fTipB"></p>
+        </div>
+        <div class="mbar" id="mbar" role="group" aria-label="젖산·통증·회복 비교">
+          <div class="mb lac"><i id="mbLacFill"></i><span>젖산 <b id="mbLac">86%</b></span></div>
+          <div class="mb pain"><i id="mbPainFill"></i><span>통증 <b id="mbPain">18%</b></span></div>
+          <div class="mb heal"><i id="mbHealFill"></i><span>회복 <b id="mbHeal">8%</b></span></div>
+        </div>
+        <div class="legend" id="legend" aria-label="근육 속 등장 세포와 지금 상태">
+          <span class="li"><span class="dot" style="background:#ef4444;color:#ef4444"></span><b>적혈구</b><span class="st" data-leg="rbc"></span></span>
+          <span class="li"><span class="dot" style="background:#fde047;color:#fde047"></span><b>젖산</b><span class="st" data-leg="lac"></span></span>
+          <span class="li"><span class="dot" style="background:#e2e8f0;color:#e2e8f0"></span><b>백혈구·수리</b><span class="st" data-leg="wbc"></span></span>
+          <span class="li"><span class="dot" style="background:#c084fc;color:#c084fc"></span><b>위성세포</b><span class="st" data-leg="sat"></span></span>
+        </div>
+      </div>
+
+      <div class="panel panel-cmp" id="panelCmp">
+        <div class="panel-h"><span class="phl"><span class="panel-t">알 배김 vs 삐끗(염좌)</span><span class="vhint">통증 위치·시점·대처 비교</span></span><span class="panel-s">관절 <b>멀쩡</b> vs 인대 <b>찢김</b></span></div>
+        <div class="cmp-wrap">
+          <svg id="cmpSvg" viewBox="0 0 440 128" preserveAspectRatio="xMidYMid meet" role="img" aria-label="왼쪽 알 배김은 허벅지 근육 배 중앙에 고른 붉은·노란 수리 붓기가 있고 무릎 관절은 멀쩡하며, 오른쪽 삐끗(염좌)은 무릎 옆 인대가 한 점 찢어지고 검붉은 멍이 든 비교 그림">
+            <defs>
+              <linearGradient id="cqSkin" x1="0" y1="0" x2=".85" y2="1">
+                <stop offset="0" stop-color="#f6cbb0" stop-opacity=".3"/><stop offset=".55" stop-color="#e8a688" stop-opacity=".16"/><stop offset="1" stop-color="#c98668" stop-opacity=".1"/>
+              </linearGradient>
+              <linearGradient id="cqBone" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#e8dcc2"/><stop offset="1" stop-color="#c2ad83"/>
+              </linearGradient>
+              <linearGradient id="cqQuad" x1="0" y1="0" x2=".8" y2="1">
+                <stop offset="0" stop-color="#f08a8a"/><stop offset=".5" stop-color="#c0392b"/><stop offset="1" stop-color="#7f1d1d"/>
+              </linearGradient>
+              <linearGradient id="cqTendon" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#f97316"/>
+              </linearGradient>
+              <linearGradient id="cqLig" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#99f6e4"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0ea5e9"/>
+              </linearGradient>
+              <radialGradient id="cqRepair" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fecdd3" stop-opacity=".96"/><stop offset=".42" stop-color="#fbbf24" stop-opacity=".7"/><stop offset=".74" stop-color="#f59e0b" stop-opacity=".28"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="cqBruise" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#2e0512" stop-opacity=".95"/><stop offset=".5" stop-color="#5c0f2a" stop-opacity=".85"/><stop offset=".82" stop-color="#7e1b3f" stop-opacity=".45"/><stop offset="1" stop-color="#7e1b3f" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="cqBruiseRim" cx=".5" cy=".5" r=".5">
+                <stop offset=".4" stop-color="#8b1a3a" stop-opacity=".5"/><stop offset=".8" stop-color="#6d28d9" stop-opacity=".22"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="cqGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <style>
+                #cmpSvg .ctitle{font-family:'Jua',sans-serif;font-size:13.5px;paint-order:stroke;stroke:#06101c;stroke-width:2.6px;stroke-linejoin:round}
+                #cmpSvg .clbl{font-family:'Pretendard',sans-serif;font-size:9.8px;font-weight:700;fill:#e8f1fb;paint-order:stroke;stroke:#071120;stroke-width:2.8px;stroke-linejoin:round;letter-spacing:-.01em}
+                #cmpSvg .clbl.grn{fill:#a7f3d0}
+                #cmpSvg .clbl.red{fill:#fecdd3}
+                #cmpSvg .clbl.ylw{fill:#fde68a}
+                #cmpSvg .clead{fill:none;stroke:#8fa9c4;stroke-width:1;opacity:.8;stroke-linecap:round}
+              </style>
+            </defs>
+            <rect x="0" y="0" width="440" height="128" fill="#071120"/>
+            <path d="M220 6 L220 122" stroke="#1f3550" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- 왼쪽: 알 배김 -->
+            <g>
+              <circle cx="55" cy="11" r="7" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+              <path d="M52 11 l2.2 2.4 l4 -4.6" stroke="#a7f3d0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <text class="ctitle" x="112" y="15.5" text-anchor="middle" fill="#7dd3fc">알 배김 (근육통)</text>
+              <g transform="translate(62,20)">
+                <path d="M32 0 C26 12 22 26 24 40 C26 52 33 59 38 65 C35 76 35 89 39 100 L76 100 C78 88 78 77 75 68 C81 62 86 54 86 43 C86 30 80 12 74 0 Z" fill="url(#cqSkin)" stroke="#f2bda0" stroke-width="1.2" stroke-opacity=".55"/>
+                <path d="M56 2 L66 2 C68 18 69 34 69 48 C73 52 74 59 71 64 C68 68 62 68 59 65 C56 61 56 54 60 49 C58 34 57 18 56 2 Z" fill="url(#cqBone)" stroke="#9c8459" stroke-width=".8"/>
+                <path d="M34 3 C28 15 27 31 32 44 C36 52 45 56 53 52 C61 47 65 33 63 20 C62 11 60 5 58 2 Z" fill="url(#cqQuad)" stroke="#7f1d1d" stroke-width=".9"/>
+                <g fill="none" stroke="#fda4af" stroke-width="1" opacity=".52" stroke-linecap="round">
+                  <path d="M42 6 C38 20 38 36 42 48"/><path d="M50 5 C47 20 47 36 50 49"/><path d="M57 5 C55 20 55 34 56 44"/>
+                </g>
+                <ellipse cx="64" cy="69" rx="8" ry="10" fill="url(#cqBone)" stroke="#9c8459" stroke-width=".8"/>
+                <path d="M56 80 C60 78 67 78 71 80 L69 100 L58 100 Z" fill="url(#cqBone)" stroke="#9c8459" stroke-width=".8"/>
+                <path d="M75 81 L79 81 L78 100 L74 100 Z" fill="url(#cqBone)" stroke="#9c8459" stroke-width=".8"/>
+                <path d="M64 79 L64 86" stroke="url(#cqTendon)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M74 61 C76 67 77 74 77 81" fill="none" stroke="url(#cqLig)" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M74 61 C76 67 77 74 77 81" fill="none" stroke="#eafdf8" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>
+                <!-- 고른 수리 붓기 (근육 배 중앙) -->
+                <ellipse cx="46" cy="29" rx="22" ry="25" fill="url(#cqRepair)"/>
+                <g>
+                  <circle cx="38" cy="22" r="2.1" fill="#fff7ed" opacity=".95"/>
+                  <circle cx="51" cy="30" r="1.9" fill="#fde047" opacity=".95"/>
+                  <circle cx="43" cy="39" r="1.7" fill="#fda4af" opacity=".95"/>
+                  <circle cx="55" cy="20" r="1.5" fill="#fef3c7" opacity=".9"/>
+                  <circle cx="33" cy="33" r="1.5" fill="#fef3c7" opacity=".85"/>
+                </g>
+              </g>
+              <text class="clbl" x="4" y="54">근육 배</text>
+              <text class="clbl" x="4" y="65">전체 뻐근</text>
+              <path class="clead" d="M44 58 L100 50"/>
+              <text class="clbl grn" x="158" y="98">관절·인대</text>
+              <text class="clbl grn" x="158" y="109">멀쩡 ✓</text>
+              <path class="clead" d="M156 102 L137 92"/>
+              <text class="clbl ylw" x="150" y="34">고른 수리 붓기</text>
+              <path class="clead" d="M148 37 L118 44"/>
+            </g>
+
+            <!-- 오른쪽: 삐끗(염좌) -->
+            <g transform="translate(222,0)">
+              <circle cx="46" cy="11" r="7" fill="#7f1d1d" stroke="#f87171" stroke-width="1.2"/>
+              <path d="M43 8 l6 6 M49 8 l-6 6" stroke="#fecaca" stroke-width="1.5" stroke-linecap="round"/>
+              <text class="ctitle" x="108" y="15.5" text-anchor="middle" fill="#fecdd3">삐끗 (염좌)</text>
+              <g transform="translate(62,20)">
+                <path d="M32 0 C26 12 22 26 24 40 C26 52 33 59 38 65 C35 76 35 89 39 100 L76 100 C78 88 78 77 75 68 C81 62 86 54 86 43 C86 30 80 12 74 0 Z" fill="url(#cqSkin)" stroke="#f2bda0" stroke-width="1.2" stroke-opacity=".55"/>
+                <path d="M56 2 L66 2 C68 18 69 34 69 48 C73 52 74 59 71 64 C68 68 62 68 59 65 C56 61 56 54 60 49 C58 34 57 18 56 2 Z" fill="url(#cqBone)" stroke="#9c8459" stroke-width=".8"/>
+                <path d="M34 3 C28 15 27 31 32 44 C36 52 45 56 53 52 C61 47 65 33 63 20 C62 11 60 5 58 2 Z" fill="url(#cqQuad)" stroke="#7f1d1d" stroke-width=".9"/>
+                <g fill="none" stroke="#fda4af" stroke-width="1" opacity=".45" stroke-linecap="round">
+                  <path d="M42 6 C38 20 38 36 42 48"/><path d="M50 5 C47 20 47 36 50 49"/><path d="M57 5 C55 20 55 34 56 44"/>
+                </g>
+                <ellipse cx="64" cy="69" rx="8" ry="10" fill="url(#cqBone)" stroke="#9c8459" stroke-width=".8"/>
+                <path d="M56 80 C60 78 67 78 71 80 L69 100 L58 100 Z" fill="url(#cqBone)" stroke="#9c8459" stroke-width=".8"/>
+                <path d="M75 81 L79 81 L78 100 L74 100 Z" fill="url(#cqBone)" stroke="#9c8459" stroke-width=".8"/>
+                <path d="M64 79 L64 86" stroke="url(#cqTendon)" stroke-width="5" stroke-linecap="round"/>
+                <!-- 찢어진 인대 + 검붉은 멍 -->
+                <ellipse cx="74" cy="70" rx="21" ry="23" fill="url(#cqBruiseRim)"/>
+                <ellipse cx="74" cy="70" rx="14" ry="16" fill="url(#cqBruise)"/>
+                <path d="M74 61 C75 63.5 76 65.5 76.4 67" fill="none" stroke="url(#cqLig)" stroke-width="4.6" stroke-linecap="round"/>
+                <path d="M77 73 C77.4 75.5 77.4 78 77 81" fill="none" stroke="url(#cqLig)" stroke-width="4.6" stroke-linecap="round"/>
+                <path d="M72 65.5 l4.5 2.8 l-5 2.7 l6 3 l-4.5 3.2" fill="none" stroke="#fff1f2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#cqGlow)"/>
+                <circle cx="74" cy="70" r="1.4" fill="#fecdd3"/>
+              </g>
+              <text class="clbl red" x="164" y="72">검붉은 멍</text>
+              <text class="clbl red" x="164" y="83">관절 부음</text>
+              <path class="clead" d="M162 75 L151 79"/>
+              <text class="clbl red" x="4" y="106">인대 한 점</text>
+              <text class="clbl red" x="4" y="117">찢김</text>
+              <path class="clead" d="M48 108 L128 92"/>
+            </g>
+          </svg>
+          <div class="cmp-rows" id="cmpRows">
+            <div class="crow"><span class="ck">통증 위치</span><span class="cv d"><i>알 배김</i><b>근육 배 전체</b>가 뻐근·묵직</span><span class="cv s"><i>삐끗</i><b>관절 한 점</b>이 찌릿·콕콕</span></div>
+            <div class="crow"><span class="ck">시작 시점</span><span class="cv d">몇 시간~다음 날, <b>24~48h 피크</b></span><span class="cv s"><b>다친 순간부터</b> 즉시 아픔</span></div>
+            <div class="crow"><span class="ck">운동 가능?</span><span class="cv d">가볍게 움직이면 <b>오히려 나아짐</b></span><span class="cv s">관절 쓰면 아파 <b>못 버팀·부음</b></span></div>
+            <div class="crow"><span class="ck">대처</span><span class="cv d">걷기·온찜질·수분/단백질, <b>72h쯤 회복</b></span><span class="cv s"><b>보호·고정</b>(PRICE) 후 진료</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-foot" id="stageFoot"></div>
+    </section>
+  </main>
+</div>
+<!-- ================= 모달 ================= -->
+<div class="modal" id="mMyth" role="dialog" aria-modal="true" aria-labelledby="mythTitle">
+  <div class="mbox">
+    <div class="mhead"><span class="mtitle" id="mythTitle">🔬 알 배김 오해와 진실</span><button class="mx" type="button" data-close aria-label="닫기">✕</button></div>
+    <p class="sci-lead">알 배김을 둘러싼 대표 오해 6가지 — <b>“젖산이 쌓여서 뻐근하다”는 사실이 아니에요.</b> 시간표를 먼저 보면 한눈에 이해돼요.</p>
+    <svg class="myth-tl" viewBox="0 0 440 130" role="img" aria-label="시간에 따른 세 가지 곡선. 젖산은 2시간 안에 거의 0으로 떨어지고, 알 배김 통증은 24~48시간에 피크였다가 사라지며, 회복·초과회복은 72시간을 지나며 올라가는 모식도">
+      <defs>
+        <linearGradient id="tlPeak" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fb7185" stop-opacity=".16"/><stop offset="1" stop-color="#fb7185" stop-opacity=".02"/>
+        </linearGradient>
+        <filter id="tlGlow" x="-30%" y="-60%" width="160%" height="220%">
+          <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <style>
+          .tl-t{font-family:'Pretendard',sans-serif;font-size:9.4px;font-weight:600;fill:#8ea5be}
+          .tl-b{font-family:'Pretendard',sans-serif;font-size:9.8px;font-weight:800;paint-order:stroke;stroke:#071120;stroke-width:2.6px;stroke-linejoin:round}
+          .tl-axis{stroke:#2a4463;stroke-width:1}
+        </style>
+      </defs>
+      <rect x="0" y="0" width="440" height="130" fill="#071120"/>
+      <rect x="204" y="20" width="96" height="88" fill="url(#tlPeak)"/>
+      <path d="M204 20 L204 108 M300 20 L300 108" stroke="#5b2632" stroke-width=".8" stroke-dasharray="2.5 2.5" opacity=".8"/>
+      <path class="tl-axis" d="M48 108 L424 108"/>
+      <g class="tl-axis">
+        <path d="M56 108 L56 112 M96 108 L96 112 M144 108 L144 112 M204 108 L204 112 M300 108 L300 112 M374 108 L374 112 M418 108 L418 112"/>
+      </g>
+      <g class="tl-t" text-anchor="middle">
+        <text x="56" y="123">0h</text><text x="96" y="123">2h</text><text x="144" y="123">12h</text><text x="204" y="123">24h</text><text x="300" y="123">48h</text><text x="374" y="123">72h</text><text x="418" y="123">96h</text>
+      </g>
+      <g class="tl-t" text-anchor="end">
+        <text x="44" y="31">100%</text><text x="44" y="109">0</text>
+      </g>
+      <!-- 젖산 -->
+      <path d="M56 32 C64 42 69 50 76 58.4 C84 68 90 94 96 100 C112 103 130 104 144 104 L418 105.6" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" filter="url(#tlGlow)"/>
+      <!-- 알 배김 통증 -->
+      <path d="M56 106.4 C82 105 104 104 120 101.6 C132 98 138 90 144 79.2 C162 52 182 39.2 204 39.2 C222 39.2 236 28 252 28 C268 28 284 33 300 37.6 C326 46 350 66 374 77.6 C392 86 406 96 418 101.6" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round" filter="url(#tlGlow)"/>
+      <!-- 회복·초과회복 -->
+      <path d="M56 104.8 C92 103.5 120 102 144 101.6 C166 98 186 93 204 90.4 C236 82 270 70 300 64 C328 56 352 40 374 36 C392 32 404 29 418 28" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 0" filter="url(#tlGlow)"/>
+      <circle cx="252" cy="28" r="3.4" fill="#fb7185" stroke="#ffe4e6" stroke-width="1"/>
+      <circle cx="96" cy="100" r="3" fill="#facc15" stroke="#fefce8" stroke-width="1"/>
+      <circle cx="374" cy="36" r="3" fill="#34d399" stroke="#ecfdf5" stroke-width="1"/>
+      <text class="tl-b" x="252" y="48" text-anchor="middle" fill="#fecdd3">알 배김 피크 24~48h</text>
+      <text class="tl-b" x="106" y="78" fill="#fef08a">젖산은 2h면 거의 0</text>
+      <text class="tl-b" x="418" y="52" text-anchor="end" fill="#a7f3d0">초과회복 72h+</text>
+      <!-- 범례 -->
+      <circle cx="58" cy="11" r="3.4" fill="#facc15"/><text class="tl-t" x="65" y="14.5" fill="#fde68a">젖산</text>
+      <circle cx="112" cy="11" r="3.4" fill="#fb7185"/><text class="tl-t" x="119" y="14.5" fill="#fecdd3">알 배김 통증</text>
+      <circle cx="204" cy="11" r="3.4" fill="#34d399"/><text class="tl-t" x="211" y="14.5" fill="#a7f3d0">회복·초과회복</text>
+      <text class="tl-t" x="426" y="14.5" text-anchor="end" fill="#6d89a6">* 모식도</text>
+    </svg>
+    <div class="sci-grid">
+      <div class="sci-card" data-k="0"><span class="no">1</span><span class="tm">오해 ✕ → 사실 ○</span><h4>“젖산이 쌓여서 뻐근하다?”</h4><p><b>아니에요.</b> 젖산은 <b>1~2시간이면 거의 빠져요.</b> 알 배김은 12~48시간에 피크인데, 그때 젖산은 이미 0에 가깝죠. 젖산은 다른 근육·심장·간에서 <b>연료로 재활용</b>되는 물질이에요.</p></div>
+      <div class="sci-card" data-k="1"><span class="no">2</span><span class="tm">오해 ✕ → 사실 ○</span><h4>“근육이 찢어졌다?”</h4><p>근섬유가 끊어진 게 아니라 Z선 근처에 생기는 <b>아주 작은 미세 손상(스크래치)</b>이에요. 이걸 메우려는 <b>수리 염증 반응</b>과 부은 조직이 통증 신경을 자극해 뻐근해요.</p></div>
+      <div class="sci-card" data-k="2"><span class="no">3</span><span class="tm">오해 ✕ → 사실 ○</span><h4>“아프면 참고 더 운동한다?”</h4><p>가벼운 걷기·스트레칭은 혈류를 늘려 <b>도움이 돼요.</b> 하지만 뻐근한 채로 <b>고강도·고중량</b>을 또 하면 수리 중인 근육에 미세 손상이 겹쳐 회복이 길어져요.</p></div>
+      <div class="sci-card" data-k="3"><span class="no">4</span><span class="tm">오해 ✕ → 사실 ○</span><h4>“독소 때문에 초보자만 생긴다?”</h4><p>독소 때문이 아니에요. <b>평소 안 하던 자극이나 강도를 올렸을 때</b> 누구에게나 생겨요. 같은 운동을 반복하면 점점 덜 아파지는 <b>반복 효과</b>가 있어요.</p></div>
+      <div class="sci-card" data-k="4"><span class="no">5</span><span class="tm">오해 ✕ → 사실 ○</span><h4>“마사지·폼롤러로 주무르면 빨리 낫는다?”</h4><p>잠시 <b>기분이 편해질 수는</b> 있지만, 회복 속도나 근력을 앞당긴다는 근거는 약해요. 아주 세게 주무르면 오히려 손상 부위를 자극할 수 있어요.</p></div>
+      <div class="sci-card" data-k="5"><span class="no">6</span><span class="tm">오해 ✕ → 사실 ○</span><h4>“알 배김이 오면 무조건 쉬어야 한다?”</h4><p>통증이 늘지 않는 범위의 <b>가벼운 움직임</b>이 오히려 혈류를 늘려 회복을 도와요. 단, <b>날카로운 관절 통증·부종</b>이 있으면 멈추고 확인하세요.</p></div>
+    </div>
+    <p class="sci-foot">※ 그래프와 그림은 이해를 돕기 위한 모식도이며, 통증의 시작·지속 시간·정도는 사람과 운동 강도에 따라 달라요. 같은 동작을 반복해도 점차 덜 아파지는 이유가 바로 이 <b>초과회복</b> 덕분이에요.</p>
+  </div>
+</div>
+
+<div class="modal" id="mRed" role="dialog" aria-modal="true" aria-labelledby="redTitle">
+  <div class="mbox">
+    <div class="mhead"><span class="mtitle" id="redTitle">🩺 병원 진료가 필요한 위험 신호</span><button class="mx" type="button" data-close aria-label="닫기">✕</button></div>
+    <div class="disc red">
+      <span class="di">!</span>
+      <div><b>소변이 진한 갈색·콜라색이고 근육이 심하게 붓거나 아주 심한 통증이 있다면?</b> → <b>횡문근융해증</b>을 의심해 지체 없이 응급진료를 받으세요. 과도한 고강도 운동, 더위, 수분 부족, 근육 외상 뒤 며칠 안에 생길 수 있어요.</div>
+    </div>
+    <p class="sig-lead">아래 항목을 눌러 <b>하나라도 해당하는지</b> 체크해 보세요. 알 배김이라면 보통 <b>가벼운 움직임에 나아지고 72시간 안에 좋아져요.</b></p>
+    <ul class="sig-list" id="redList">
+      <li><button class="sig-item" type="button" aria-checked="false"><span class="bx">✓</span><span class="tx"><b>콜라색 소변</b><span>소변이 진한 갈색·콜라색이거나 거의 나오지 않는다</span></span></button></li>
+      <li><button class="sig-item" type="button" aria-checked="false"><span class="bx">✓</span><span class="tx"><b>뚜렷한 부기·팽팽함</b><span>근육이 눈에 띄게 붓고 팽팽하며 참기 어려운 통증이 있다</span></span></button></li>
+      <li><button class="sig-item" type="button" aria-checked="false"><span class="bx">✓</span><span class="tx"><b>힘 빠짐·저림</b><span>힘이 갑자기 안 들어가거나 감각이 저리고 얼얼하다</span></span></button></li>
+      <li><button class="sig-item" type="button" aria-checked="false"><span class="bx">✓</span><span class="tx"><b>날카로운 관절 통증</b><span>관절 한 점이 찌릿하고 멍·부종이 커진다 (삐끗·염좌 이상)</span></span></button></li>
+      <li><button class="sig-item" type="button" aria-checked="false"><span class="bx">✓</span><span class="tx"><b>오래가는 악화</b><span>72시간이 지나도 통증이 계속 심해지거나 1주일 넘게 지속된다</span></span></button></li>
+      <li><button class="sig-item" type="button" aria-checked="false"><span class="bx">✓</span><span class="tx"><b>열·오한·어지럼</b><span>열이나 오한, 어지럼이 있거나 통증 때문에 잠을 못 잔다</span></span></button></li>
+    </ul>
+    <p class="sig-foot">체크한 항목 <span class="sig-count" id="redCount">0</span> / 6 — <span id="redMsg">해당 항목이 없어도, 걱정되는 증상이 있으면 진료를 받아 보세요.</span></p>
+  </div>
+</div>
+
+<div class="modal" id="mInfo" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="mbox">
+    <div class="mhead"><span class="mtitle" id="infoTitle">참고 안내</span><button class="mx" type="button" data-close aria-label="닫기">✕</button></div>
+    <div class="disc">
+      <span class="di">!</span>
+      <div>
+        <b>일반 정보이며 의학적 진료를 대신하지 않습니다.</b> 생리학 원리와 회복 습관을 이해하기 위한 교육·참고용이며, 어떤 선택도 진단이나 처방을 대신하지 않습니다.
+        <ul>
+          <li>그림은 실제 해부를 단순화한 <b>모식도</b>이고, 근섬유·근원섬유 확대 배율은 이해를 돕기 위해 과장했어요.</li>
+          <li>알 배김의 시작 시점·지속 시간·정도는 사람과 운동 강도에 따라 달라요.</li>
+          <li>온찜질·반신욕은 <b>붓기·열감이 있는 급성 부상</b>에는 피하고, 알 배김처럼 붓기 없는 뻐근함에는 따뜻하게 해도 괜찮아요. 화상에 주의하세요.</li>
+          <li>소변이 콜라색이거나 근육이 심하게 붓고 통증이 극심하면 운동을 멈추고 바로 진료하세요(횡문근융해증 주의).</li>
+          <li>관절 한 점이 날카롭게 찌릿하거나 멍·부종이 생기면 알 배김이 아니라 <b>삐끗(염좌)</b>일 수 있어요 — 고정·보호 후 진료를 권장합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   0. 도우미
+============================================================ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs, parent){
+  const el = document.createElementNS(SVGNS, tag);
+  if (attrs) for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+
+/* ============================================================
+   1. 데이터 — 시기·처치·문구
+============================================================ */
+const PHASES = [
+  { key: 0, btnN: '운동 직후',        btnS: '0~2h · 젖산 청소기', vlabel: '운동 직후 · 0~2h' },
+  { key: 1, btnN: '다음 날~48h',      btnS: '알 배김 피크',       vlabel: '다음 날~48h · 알 배김 피크' },
+  { key: 2, btnN: '72h+',             btnS: '초과회복',           vlabel: '72h+ · 초과회복' }
+];
+const P_LINE = [
+  '젖산이 씻겨 나가고 미세 손상이 막 생겼어요',
+  '수리 세포가 몰려와 부은 조직이 신경을 자극해요',
+  '근섬유가 더 굵고 튼튼하게 재조립됐어요'
+];
+const CAP = [
+  { t: '젖산은 1~2시간이면 거의 빠져요!',       fill: '#fde68a', bg: 'rgba(250,204,21,.12)', st: '#a16207' },
+  { t: '수리 세포가 몰려와 뻐근한 알 배김 피크', fill: '#fecdd3', bg: 'rgba(244,63,94,.16)',  st: '#9f1239' },
+  { t: '근섬유가 더 굵고 튼튼하게 재조립!',       fill: '#a7f3d0', bg: 'rgba(52,211,153,.12)', st: '#047857' }
+];
+const V_META = {
+  O: { label: '권장', badge: 'O' },
+  T: { label: '주의', badge: '△' },
+  X: { label: '비권장', badge: 'X' }
+};
+const NONE_V = ['T', 'T', 'O'];
+const NONE_LABEL = ['보통', '주의', '회복'];
+const NONE_LINE = [
+  '아직 처치 없음 — 젖산은 1~2시간이면 거의 빠지고, 가벼운 걷기·수분이 회복을 도와요.',
+  '알 배김 피크 — 통증이 가장 심한 때예요. 온찜질·가벼운 스트레칭·수분/단백질이 도움이 돼요.',
+  '초과회복기 — 근섬유가 더 튼튼해졌어요. 처치 없이도 충분하지만 단백질·점진적 부하가 좋아요.'
+];
+const TREAT_SET = [
+  [
+    { k: 'active',  name: '가벼운 걷기·스트레칭', sub: '젖산 청소 가속',   badge: 'O' },
+    { k: 'protein', name: '수분·단백질',          sub: '회복 재료 보충',   badge: 'O' },
+    { k: 'sleep',   name: '충분한 수면·휴식',     sub: '수리 호르몬 분비', badge: 'O' },
+    { k: 'warn0',   name: '⚠️ 무리한 고중량 왜 X?', sub: '미세 손상만 키워요', badge: 'X', bad: true }
+  ],
+  [
+    { k: 'heat',    name: '온찜질·반신욕',        sub: '혈류↑·뻐근함 완화', badge: 'O' },
+    { k: 'active',  name: '가벼운 걷기·스트레칭', sub: '혈류↑ 통증 완화',   badge: 'O' },
+    { k: 'protein', name: '수분·단백질',          sub: '수리 재료 공급',    badge: 'O' },
+    { k: 'warn1',   name: '⚠️ 뻐근한데 고강도 왜 X?', sub: '수리 중 근육 또 손상', badge: 'X', bad: true }
+  ],
+  [
+    { k: 'load',    name: '점진적 부하 운동',     sub: '조금씩 더 세게',    badge: 'O' },
+    { k: 'protein', name: '수분·단백질',          sub: '재조립 재료 보충',  badge: 'O' },
+    { k: 'heat',    name: '온찜질·반신욕',        sub: '뻣뻣함 풀기',       badge: 'O' },
+    { k: 'warn2',   name: '⚠️ 회복 직후 최대 강도 왜 X?', sub: '또 미세 손상·부상 위험', badge: 'X', bad: true }
+  ]
+];
+const TREAT_LINE = {
+  0: {
+    active:  '가벼운 걷기·스트레칭이 혈류를 올려 젖산 청소를 앞당기고 근육을 부드럽게 풀어줘요.',
+    protein: '수분과 단백질은 미세 손상을 메우는 재료예요. 운동 후 2시간 안에 물 한 잔과 단백질을 챙기면 좋아요.',
+    sleep:   '수면 중 나오는 성장호르몬이 손상된 근섬유 수리를 시작해요. 오늘 밤 7~8시간이 회복의 절반!',
+    warn0:   '미세 스크래치가 아직 그대로인데 고중량을 또 들면 손상이 커져요. 1~2시간 쉬었다가 다음 날 확인!'
+  },
+  1: {
+    heat:    '온찜질·반신욕으로 근육이 따뜻해지면 혈관이 열리고 뻣뻣함·뻐근함이 풀려요. (붓거나 열이 나면 피하기)',
+    active:  '뻐근한 날의 가벼운 걷기·스트레칭은 혈류를 늘려 통증·뻣뻣함을 완화해요. 날카롭게 아프면 멈추기!',
+    protein: '수리 세포가 단백질을 재료로 손상 부위를 메워요. 물을 충분히 마시면 혈류와 회복에도 도움이 돼요.',
+    warn1:   '수리 세포가 일하는 중인데 고강도로 몰아붙이면 미세 손상이 또 생겨 회복이 길어져요.'
+  },
+  2: {
+    load:    '초과회복된 근육에 조금씩 부하를 올리면 더 튼튼해져요. 주 1회 5~10%씩 천천히!',
+    protein: '재조립 중인 근육에 단백질·수분을 꾸준히 공급하면 근섬유가 더 단단하게 완성돼요.',
+    heat:    '72시간이 지난 뻣뻣함엔 온찜질·반신욕이 좋아요. 근육을 풀어 다음 운동을 준비해요.',
+    warn2:   '초과회복됐어도 갑자기 최대 강도는 미세 손상·부상으로 이어져요. 점진적으로 올리세요.'
+  }
+};
+const LEG = {
+  rbc: ['산소 운반',   '산소 운반',   '산소 운반'],
+  lac: ['1~2h면 청소', '거의 빠짐',   '사라짐'],
+  wbc: ['대기',        '몰려오는 중', '수리 완료'],
+  sat: ['잠자는 중',   '깨어남',      '융합']
+};
+
+/* ============================================================
+   2. 시기·처치 → 그림 목표값
+============================================================ */
+const BASE_PHYS = [
+  { lactate: 86, pain: 18, heal: 8,  dmg: 44, edema: 0.0, stretch: 1.14, thick: 0.94, wbc: 0.0,  sat: 0.0,  warm: 0 },
+  { lactate: 7,  pain: 82, heal: 46, dmg: 72, edema: 1.0, stretch: 1.0,  thick: 1.0,  wbc: 1.0,  sat: 1.0,  warm: 0 },
+  { lactate: 2,  pain: 6,  heal: 96, dmg: 6,  edema: 0.0, stretch: 0.96, thick: 1.10, wbc: 0.45, sat: 0.22, warm: 0 }
+];
+function computePhys(phase, k){
+  const b = Object.assign({}, BASE_PHYS[phase]);
+  if (k === 'active'){
+    if (phase === 0){ b.lactate *= 0.58; b.pain *= 0.8; }
+    if (phase === 1){ b.pain *= 0.74; b.heal += 6; b.edema *= 0.68; }
+  } else if (k === 'protein'){
+    b.heal = Math.min(100, b.heal + 8); b.dmg *= 0.94;
+  } else if (k === 'sleep'){
+    b.heal = Math.min(100, b.heal + 9);
+  } else if (k === 'heat'){
+    b.warm = 1; b.pain *= 0.7; b.heal = Math.min(100, b.heal + 5);
+    if (phase === 1) b.edema *= 0.74;
+  } else if (k === 'load'){
+    b.thick += 0.035; b.heal = Math.min(100, b.heal + 4);
+  } else if (k && k.indexOf('warn') === 0){
+    if (phase === 2){
+      b.dmg = 36; b.pain = 32; b.heal = Math.round(b.heal * 0.72); b.thick = 1.03; b.wbc = Math.max(b.wbc, 0.6); b.sat = 0.7;
+    } else {
+      b.dmg = Math.min(100, b.dmg * 1.24 + 6);
+      b.pain = Math.min(100, b.pain * 1.18 + 4);
+      b.heal = Math.max(0, b.heal * 0.82);
+      b.edema = Math.min(1.2, b.edema + (phase === 1 ? 0.14 : 0));
+      b.thick -= 0.02;
+      b.wbc = Math.min(1, b.wbc + 0.15);
+      b.sat = Math.min(1, b.sat + 0.15);
+    }
+  }
+  b.lactate = clamp(b.lactate, 0, 100); b.pain = clamp(b.pain, 0, 100); b.heal = clamp(b.heal, 0, 100);
+  return b;
+}
+
+/* 첫 화면 고정: 저장값 복원 없이 항상 ① 운동 직후(0~2h) + 처치 없음 */
+const state = { phase: 0, treat: 'none' };
+let stageTab = 'fiber';
+let target = computePhys(0, 'none');
+let cur = Object.assign({}, target);
+
+/* ============================================================
+   3. 컨트롤
+============================================================ */
+let treatsKey = -1;
+function buildControls(){
+  const gT = $('#times');
+  PHASES.forEach(ph => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.dataset.phase = ph.key; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="n">' + ph.btnN + '</span><span class="s">' + ph.btnS + '</span>';
+    gT.appendChild(b);
+  });
+  gT.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if (!b) return;
+    const p = +b.dataset.phase;
+    if (p === state.phase) return;
+    state.phase = p;
+    state.treat = 'none';
+    afterChange();
+  });
+  const gR = $('#treats');
+  gR.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if (!b) return;
+    state.treat = b.dataset.treat;
+    afterChange();
+  });
+}
+function renderTreats(){
+  const set = TREAT_SET[state.phase];
+  const g = $('#treats');
+  if (treatsKey !== state.phase){
+    treatsKey = state.phase;
+    g.innerHTML = '';
+    set.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn tbtn' + (t.bad ? ' warnbtn' : '');
+      b.dataset.treat = t.k; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="tn"><span class="n">' + t.name + '</span><span class="s">' + t.sub + '</span></span><span class="v" data-v="' + t.badge + '">' + t.badge + '</span>';
+      g.appendChild(b);
+    });
+  }
+  $$('#treats .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.treat === state.treat ? 'true' : 'false'));
+}
+function afterChange(){
+  target = computePhys(state.phase, state.treat);
+  render();
+}
+function render(){
+  const ph = PHASES[state.phase];
+  $$('#times .btn').forEach(b => b.setAttribute('aria-pressed', +b.dataset.phase === state.phase ? 'true' : 'false'));
+  renderTreats();
+  const td = TREAT_SET[state.phase].find(t => t.k === state.treat);
+  let v, label, treatLabel, line;
+  if (!td){
+    v = NONE_V[state.phase]; label = NONE_LABEL[state.phase]; treatLabel = '처치 없음'; line = NONE_LINE[state.phase];
+  } else {
+    v = td.badge; label = V_META[v].label; treatLabel = td.name; line = TREAT_LINE[state.phase][state.treat];
+  }
+  $('#verdict').dataset.v = v;
+  $('#vBadge').textContent = V_META[v].badge;
+  $('#vPhase').textContent = ph.vlabel;
+  $('#vTreat').textContent = treatLabel;
+  $('#vState').textContent = label + ' ' + V_META[v].badge;
+  $('#vL1').textContent = line;
+  $('#vL2').textContent = P_LINE[state.phase];
+  $('#fiberSub').innerHTML = '젖산 <b>' + Math.round(target.lactate) + '%</b> · 통증 <b>' + Math.round(target.pain) + '%</b>';
+  $('#mbLac').textContent = Math.round(target.lactate) + '%';
+  $('#mbPain').textContent = Math.round(target.pain) + '%';
+  $('#mbHeal').textContent = Math.round(target.heal) + '%';
+  ['rbc', 'lac', 'wbc', 'sat'].forEach(k => {
+    const el = $('.legend .st[data-leg="' + k + '"]');
+    if (el) el.textContent = LEG[k][state.phase];
+  });
+  setCaption(state.phase);
+  fitVerdict();
+}
+
+/* ============================================================
+   4. 근섬유 확대 무대 — 근원섬유 마디(Z선·액틴·마이오신)
+============================================================ */
+const YC = 136;
+const ACT_DY = [-24, -12, 0, 12, 24];
+const MYO_DY = [-18, -6, 6, 18];
+const MYO = { zs: [], actins: [], myos: [], mlines: [], cracks: [], w: 0 };
+
+function zigzag(x, y0, y1, amp, step){
+  let d = 'M' + x.toFixed(1) + ' ' + y0;
+  let up = true;
+  for (let y = y0 + step; y <= y1 + 0.01; y += step){
+    d += ' L' + (x + (up ? amp : -amp)).toFixed(1) + ' ' + y.toFixed(1);
+    up = !up;
+  }
+  return d;
+}
+function setL(el, x1, y1, x2, y2){
+  el.setAttribute('x1', x1.toFixed(1)); el.setAttribute('y1', y1.toFixed(1));
+  el.setAttribute('x2', x2.toFixed(1)); el.setAttribute('y2', y2.toFixed(1));
+}
+function buildMyo(){
+  const layer = $('#myoLayer');
+  for (let j = -1; j <= 3; j++){
+    const ml = svgEl('line', { 'class': 'mline' }, layer);
+    MYO.mlines.push({ el: ml, j: j });
+    MYO_DY.forEach(dy => {
+      const rod = svgEl('line', { 'class': 'myo' }, layer);
+      const head = svgEl('line', { 'class': 'myoh' }, layer);
+      MYO.myos.push({ el: rod, hd: head, j: j, dy: dy });
+    });
+    ACT_DY.forEach(dy => {
+      for (let side = 0; side < 2; side++){
+        const ln = svgEl('line', { 'class': 'actin' }, layer);
+        MYO.actins.push({ el: ln, j: j, dy: dy, side: side });
+      }
+    });
+  }
+  for (let k = -1; k <= 4; k++){
+    const sh = svgEl('path', { 'class': 'zshadow' }, layer);
+    const zl = svgEl('path', { 'class': 'zline' }, layer);
+    MYO.zs.push({ sl: sh, zl: zl, k: k });
+  }
+  const dl = $('#dmgLayer');
+  for (let i = 0; i < 5; i++){
+    const h = svgEl('path', { 'class': 'crackH' }, dl);
+    const c = svgEl('path', { 'class': 'crack' }, dl);
+    MYO.cracks.push({ h: h, c: c });
+  }
+  layoutMyo(104);
+}
+function layoutMyo(w){
+  MYO.w = w;
+  MYO.mlines.forEach(o => {
+    const mid = 220 + (o.j - 1) * w;
+    setL(o.el, mid, YC - 22, mid, YC + 22);
+  });
+  MYO.myos.forEach(o => {
+    const mid = 220 + (o.j - 1) * w;
+    const x1 = mid - 0.30 * w, x2 = mid + 0.30 * w, y = YC + o.dy;
+    setL(o.el, x1, y, x2, y);
+    setL(o.hd, x1 + 2, y + (o.dy < 0 ? 1.7 : -1.7), x2 - 2, y + (o.dy < 0 ? 1.7 : -1.7));
+  });
+  MYO.actins.forEach(o => {
+    const a = 220 + (o.j - 1.5) * w, b = 220 + (o.j - 0.5) * w, y = YC + o.dy;
+    if (o.side === 0) setL(o.el, a, y, a + 0.64 * w, y);
+    else setL(o.el, b, y, b - 0.64 * w, y);
+  });
+  MYO.zs.forEach(o => {
+    const x = 220 + (o.k - 1.5) * w;
+    const d = zigzag(x, 104, 168, 2.3, 6.4);
+    o.zl.setAttribute('d', d); o.sl.setAttribute('d', d);
+  });
+  const half = w / 2, zL = 220 - half, zR = 220 + half;
+  const C = [
+    [[zL + 6, 116], [zL + 11, 123], [zL + 5, 130], [zL + 10, 138]],
+    [[zL + 15, 146], [zL + 20, 152], [zL + 14, 158], [zL + 18, 164]],
+    [[zR - 6, 120], [zR - 11, 127], [zR - 5, 134], [zR - 10, 142]],
+    [[zR - 17, 147], [zR - 22, 153], [zR - 16, 159], [zR - 20, 164]],
+    [[214, 109], [221, 115], [215, 121], [219, 126]]
+  ];
+  C.forEach((pts, i) => {
+    const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
+    MYO.cracks[i].c.setAttribute('d', d); MYO.cracks[i].h.setAttribute('d', d);
+  });
+}
+
+/* ============================================================
+   5. 움직이는 입자들 — 적혈구·젖산·백혈구·수리 세포·위성세포·반짝임
+============================================================ */
+const RBC = [], LACT = [], WBC = [], REP = [], SPK = [], SAT = [], PRG = [];
+const WBC_TG = [[206, 90], [224, 94], [242, 90], [256, 84], [188, 88]];
+function polyAt(pts, p){
+  let total = 0; const lens = [];
+  for (let i = 1; i < pts.length; i++){
+    const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    lens.push(l); total += l;
+  }
+  let d = clamp(p, 0, 1) * total;
+  for (let i = 0; i < lens.length; i++){
+    if (d <= lens[i] || i === lens.length - 1){
+      const k = lens[i] ? clamp(d / lens[i], 0, 1) : 0;
+      return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)];
+    }
+    d -= lens[i];
+  }
+  return pts[pts.length - 1];
+}
+function buildParticles(){
+  /* 적혈구 */
+  const rl = $('#rbcLayer');
+  for (let i = 0; i < 12; i++){
+    const g = svgEl('g', null, rl);
+    svgEl('ellipse', { rx: 5.2, ry: 3.5, fill: 'url(#rbcG)' }, g);
+    svgEl('ellipse', { rx: 2.7, ry: 1.5, fill: '#7f1d1d', opacity: '.55' }, g);
+    svgEl('ellipse', { rx: 1.3, ry: 0.7, cx: -1.6, cy: -1.3, fill: '#fee2e2', opacity: '.55' }, g);
+    RBC.push({ g: g, x: -10 + i * 38 + (i % 3) * 4, y: 33.4 + (i % 3) * 4.1, sp: 0.82 + (i % 4) * 0.07, rot: (i % 5 - 2) * 4 });
+  }
+  /* 젖산 (조직 → 혈관 벽 틈 → 씻겨 나감) */
+  const ll = $('#lactLayer');
+  for (let i = 0; i < 12; i++){
+    const g = svgEl('g', null, ll);
+    svgEl('path', { d: 'M0 -3.5 L3.5 0 L0 3.5 L-3.5 0 Z', fill: 'url(#lactG)', stroke: '#fef9c3', 'stroke-width': '.5' }, g);
+    LACT.push({ g: g, p: i / 12, x0: 48 + ((i * 67) % 340), y0: 62 + ((i * 29) % 32) });
+  }
+  /* 백혈구 (혈관 → 벽 틈 유주 → 손상 부위) */
+  const wl = $('#wbcLayer');
+  for (let i = 0; i < 5; i++){
+    const g = svgEl('g', null, wl);
+    svgEl('path', { d: 'M-5.2 0 C-5.2 -3.3 -2.8 -5.4 .3 -5.2 C3.6 -5 5.6 -2.7 5.4 .4 C5.2 3.5 2.9 5.6 -.3 5.4 C-3.4 5.2 -5.2 3.2 -5.2 0 Z', fill: 'url(#wbcG)', stroke: '#cbd5e1', 'stroke-width': '.7' }, g);
+    svgEl('ellipse', { cx: -1.4, cy: -0.8, rx: 1.9, ry: 1.5, fill: '#a78bfa', opacity: '.8' }, g);
+    svgEl('ellipse', { cx: 1.5, cy: 0.6, rx: 1.7, ry: 1.3, fill: '#a78bfa', opacity: '.8' }, g);
+    svgEl('ellipse', { cx: -0.4, cy: 1.8, rx: 1.3, ry: 1.1, fill: '#a78bfa', opacity: '.7' }, g);
+    svgEl('circle', { cx: 2.6, cy: -2, r: 0.55, fill: '#e9d5ff' }, g);
+    svgEl('circle', { cx: -2.6, cy: 2.6, r: 0.5, fill: '#e9d5ff' }, g);
+    const sx = 128 + i * 34;
+    const pts = [[sx, 39 + (i % 3) * 1.1], [282, 39.6], [297, 52], [300, 66], [278 - i * 6, 80], WBC_TG[i]];
+    WBC.push({ g: g, pts: pts, i: i });
+  }
+  /* 수리 세포 (손상 부위 주변을 뛰어다님) */
+  const rp = $('#repairLayer');
+  for (let i = 0; i < 4; i++){
+    const g = svgEl('g', null, rp);
+    const col = i % 2 ? '#c4b5fd' : '#5eead4';
+    svgEl('path', { d: 'M0 -4 L1.4 -2.2 L3.6 -2.4 L2.8 -.6 L4.4 .8 L2.4 1.6 L2 3.8 L.2 2.6 L-1.6 4 L-2.2 2 L-4.2 1.6 L-2.8 -.2 L-4 -2.2 L-1.8 -2.2 Z', fill: col, stroke: '#0b1524', 'stroke-width': '.45', opacity: '.95' }, g);
+    svgEl('circle', { cx: 0, cy: 0, r: 1.2, fill: '#f0fdfa', opacity: '.85' }, g);
+    REP.push({ g: g, ang: i * 1.57, rad: 24 + (i % 2) * 8, sp: 0.5 + (i % 3) * 0.18 });
+  }
+  /* 반짝임 (수리 성장인자 → 초과회복) */
+  const sp = $('#sparkLayer');
+  for (let i = 0; i < 14; i++){
+    const g = svgEl('path', { d: 'M0 -3.4 L0.85 -0.85 L3.4 0 L0.85 0.85 L0 3.4 L-0.85 0.85 L-3.4 0 L-0.85 -0.85 Z', fill: i % 3 ? '#fde68a' : '#5eead4' }, sp);
+    const a = i * 0.9;
+    SPK.push({
+      g: g,
+      ax: 220 + Math.cos(a) * (34 + (i % 3) * 9), ay: 136 + Math.sin(a * 1.7) * 20,
+      bx: 220 + Math.cos(i * 0.8) * (118 + (i % 2) * 22), by: 136 + Math.sin(i * 0.8) * 44 + (i % 2 ? -8 : 8),
+      ph: i * 1.37
+    });
+  }
+  /* 위성세포 (근섬유 가장자리에 붙어 잠자다 깨어남) */
+  const stl = $('#satLayer');
+  [[162, 94, -8], [282, 93.5, 6], [206, 180, 4]].forEach((p, i) => {
+    const g = svgEl('g', null, stl);
+    svgEl('ellipse', { rx: 6.8, ry: 2.9, fill: 'url(#satG)', stroke: '#e9d5ff', 'stroke-width': '.5' }, g);
+    svgEl('ellipse', { cx: -1, cy: 0, rx: 2.4, ry: 1.4, fill: '#f5f3ff', opacity: '.82' }, g);
+    SAT.push({ g: g, x: p[0], y: p[1], rot: p[2], ph: i * 2.1 });
+  });
+  /* 통증 펄스 링 */
+  const pr = $('#painRings');
+  [[240, 175], [304, 171], [152, 184]].forEach((c, ci) => {
+    for (let k = 0; k < 3; k++){
+      const el = svgEl('circle', { cx: c[0], cy: c[1], r: 3, fill: 'none', stroke: '#f43f5e', 'stroke-width': 1.4, opacity: 0 }, pr);
+      PRG.push({ el: el, k: k, ci: ci });
+    }
+  });
+}
+
+/* ============================================================
+   6. 무대 전환 탭 · 레이아웃 · 말풍선
+============================================================ */
+const fiberSvgEl = $('#fiberSvg'), panelFiberEl = $('#panelFiber'), stageFootEl = $('#stageFoot');
+const mbarEl = $('#mbar'), legendEl = $('#legend');
+const fiberBodyEl = $('#fiberBody'), edemaEl = $('#edemaLayer'), warmEl = $('#warmLayer'), healEl = $('#healLayer'), healRimEl = $('#healRim');
+const capBg = $('#phaseCapBg'), capT = $('#phaseCapT');
+const mqPortrait = window.matchMedia('(orientation:portrait) and (max-width:900px)');
+function isPhonePortrait(){ return mqPortrait.matches; }
+
+function layoutChips(){
+  if (!fiberSvgEl) return;
+  $$('.hot', fiberSvgEl).forEach(g => {
+    const chip = g.querySelector('.chip'), hit = g.querySelector('.hit');
+    if (!chip || !hit) return;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    $$('text', g).forEach(t => {
+      const b = t.getBBox();
+      if (!b || (b.width === 0 && b.height === 0)) return;
+      x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+    });
+    if (x1 < x0) return;
+    const px = 2.8, py = 2.2;
+    const cx = x0 - px, cy = y0 - py, cw = (x1 - x0) + px * 2, ch = (y1 - y0) + py * 2;
+    chip.setAttribute('x', cx.toFixed(1)); chip.setAttribute('y', cy.toFixed(1));
+    chip.setAttribute('width', cw.toFixed(1)); chip.setAttribute('height', ch.toFixed(1));
+    const hw = Math.max(cw, 30), hh = Math.max(ch, 26);
+    hit.setAttribute('x', (cx + cw / 2 - hw / 2).toFixed(1)); hit.setAttribute('y', (cy + ch / 2 - hh / 2).toFixed(1));
+    hit.setAttribute('width', hw.toFixed(1)); hit.setAttribute('height', hh.toFixed(1));
+  });
+}
+function applyStageTab(){
+  document.body.dataset.stage = stageTab;
+  const tf = $('#tabFiber'), tc = $('#tabCmp');
+  if (tf) tf.setAttribute('aria-pressed', stageTab === 'fiber' ? 'true' : 'false');
+  if (tc) tc.setAttribute('aria-pressed', stageTab === 'cmp' ? 'true' : 'false');
+  requestAnimationFrame(() => { layoutChips(); sizeCaption(); });
+}
+function setStage(s){
+  stageTab = s === 'cmp' ? 'cmp' : 'fiber';
+  closeTip();
+  applyStageTab();
+}
+function applyLayout(){
+  if (isPhonePortrait()){
+    if (mbarEl.parentNode !== stageFootEl){ stageFootEl.appendChild(mbarEl); stageFootEl.appendChild(legendEl); }
+  } else {
+    if (mbarEl.parentNode !== panelFiberEl){ panelFiberEl.appendChild(mbarEl); panelFiberEl.appendChild(legendEl); }
+  }
+  applyStageTab();
+  layoutChips(); sizeCaption(); fitVerdict();
+  requestAnimationFrame(() => { layoutChips(); sizeCaption(); fitVerdict(); });
+}
+function sizeCaption(){
+  if (!capT || !capBg) return;
+  let len = 0;
+  try { len = capT.getComputedTextLength(); } catch (e) {}
+  if (!len) len = (capT.textContent || '').length * 10.4;
+  const w = Math.min(270, Math.max(110, len + 22));
+  capBg.setAttribute('x', (220 - w / 2).toFixed(1));
+  capBg.setAttribute('width', w.toFixed(1));
+}
+function setCaption(phase){
+  const d = CAP[phase];
+  if (!capT || !capBg) return;
+  capT.textContent = d.t;
+  capT.setAttribute('fill', d.fill);
+  capBg.setAttribute('fill', d.bg);
+  capBg.setAttribute('stroke', d.st);
+  requestAnimationFrame(sizeCaption);
+}
+
+const INFO = {
+  fiber: { title: '근섬유 (액틴·마이오신)', sub: '근원섬유 마디 = 근절', color: '#7dd3fc',
+    body: '근육을 이루는 긴 세포가 <b>근섬유</b>, 그 안에 실처럼 늘어선 것이 <b>근원섬유</b>예요. Z선 사이 한 마디(근절)에서 <b>액틴</b>(가는 필라멘트)이 <b>마이오신</b>(굵은 필라멘트) 위를 미끄러지며 근육이 수축해요. 내리막·스쿼트처럼 <b>늘어나며 버티는 신장성 수축</b>에서 Z선 옆이 가장 잘 다쳐요.' },
+  damage: { title: '미세 손상', sub: '찢어진 게 아니라 스크래치', color: '#fb7185',
+    body: '운동 직후 Z선 근처에 생기는 아주 작은 <b>스크래치</b>예요. 근섬유가 끊어진 게 아니에요. 이 손상이 수리 세포를 부르는 신호가 되고, <b>다음 날~48시간</b>에 뻐근한 알 배김으로 느껴져요.' },
+  lactate: { title: '젖산', sub: '1~2시간이면 거의 청소', color: '#fde047',
+    body: '운동 직후 피에 쌓여 뻐근하게 느껴질 수 있지만 <b>알 배김의 원인이 아니에요.</b> 심장·간·다른 근육이 연료로 재활용해 <b>1~2시간이면 거의 빠져요.</b> 그래서 알 배김 피크(12~48h) 때는 젖산이 이미 거의 없어요.' },
+  wbc: { title: '백혈구·수리 세포', sub: '몰려와서 청소·수리', color: '#e2e8f0',
+    body: '손상 부위로 혈관 벽 틈을 비집고 나와(유주) 모여든 <b>수리 세포</b>들이 찌꺼기를 치우고 성장인자를 내요. 이 과정에서 나오는 물질과 부은 조직이 <b>통증 신경을 자극</b>해 뻐근한 알 배김이 생겨요.' },
+  nerve: { title: '통증 신경 말단', sub: '뻐근함을 느끼는 감각 신경', color: '#fde047',
+    body: '근육 속 자유 신경 말단이 수리 세포가 내는 물질과 <b>부은 주변 조직의 압력</b>에 자극을 받아요. 그래서 알 배김은 근육 배 전체가 뻐근·묵직하고, <b>가볍게 움직이면 오히려 나아지는</b> 게 특징이에요.' },
+  super: { title: '초과회복', sub: '72h+ 더 굵고 튼튼하게', color: '#34d399',
+    body: '손상이 메워지며 <b>위성세포</b>가 깨어나 근섬유에 융합하고, 단백질 합성으로 근섬유가 이전보다 <b>더 굵고 튼튼하게</b> 재조립돼요. 그래서 같은 운동을 반복하면 점점 덜 아파지고 더 잘 견뎌요(반복 효과).' }
+};
+const tipEl = $('#fTip'), tipDot = $('#fTipDot'), tipT = $('#fTipT'), tipS = $('#fTipS'), tipB = $('#fTipB'), tipX = $('#fTipX');
+function openTip(info, srcEl){
+  const d = INFO[info]; if (!d || !tipEl) return;
+  tipDot.style.background = d.color; tipDot.style.color = d.color;
+  tipT.textContent = d.title; tipS.textContent = d.sub; tipB.innerHTML = d.body;
+  $$('#fiberSvg .hot.on').forEach(x => x.classList.remove('on'));
+  const hot = $('#fiberSvg .hot[data-info="' + info + '"]');
+  if (hot) hot.classList.add('on');
+  tipEl.classList.add('on'); tipEl.setAttribute('aria-hidden', 'false');
+  const pr = panelFiberEl.getBoundingClientRect();
+  let sr = null;
+  try { sr = (srcEl || hot || panelFiberEl).getBoundingClientRect(); } catch (e) {}
+  if (!sr || (!sr.width && !sr.height)) sr = (hot || panelFiberEl).getBoundingClientRect();
+  const tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+  let left = sr.left + sr.width / 2 - pr.left - tw / 2;
+  left = clamp(left, 6, Math.max(6, pr.width - tw - 6));
+  let top = sr.bottom - pr.top + 8;
+  if (top + th > pr.height - 6) top = sr.top - pr.top - th - 8;
+  top = clamp(top, 4, Math.max(4, pr.height - th - 4));
+  tipEl.style.left = left.toFixed(0) + 'px'; tipEl.style.top = top.toFixed(0) + 'px';
+}
+function closeTip(){
+  if (!tipEl) return;
+  tipEl.classList.remove('on'); tipEl.setAttribute('aria-hidden', 'true');
+  $$('#fiberSvg .hot.on').forEach(x => x.classList.remove('on'));
+}
+function initTip(){
+  if (!tipEl) return;
+  tipX.addEventListener('click', e => { e.stopPropagation(); closeTip(); });
+  fiberSvgEl.addEventListener('click', e => {
+    const t = e.target.closest ? e.target.closest('[data-info]') : null;
+    if (!t || !t.dataset.info) return;
+    e.stopPropagation();
+    openTip(t.dataset.info, t.closest('.hot') || t);
+  });
+  fiberSvgEl.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target.closest ? e.target.closest('.hot[data-info]') : null;
+    if (!t) return;
+    e.preventDefault(); openTip(t.dataset.info, t);
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!tipEl.classList.contains('on')) return;
+    const tg = e.target;
+    if (tg && tg.closest && tg.closest('#fTip')) return;
+    if (tg && tg.closest && tg.closest('#fiberSvg [data-info]')) return;
+    closeTip();
+  }, true);
+}
+
+function fitVerdict(){
+  const box = $('#verdict'), ln = $('#vL1');
+  if (!box || !ln) return;
+  const line = ln.parentElement;
+  line.style.fontSize = '';
+  if (isPhonePortrait()) return;
+  let fs = parseFloat(getComputedStyle(line).fontSize) || 13;
+  let guard = 0;
+  while (line.scrollHeight > line.clientHeight + 1 && fs > 10 && guard++ < 24){
+    fs -= 0.5; line.style.fontSize = fs + 'px';
+  }
+}
+
+/* ============================================================
+   7. 모달 · 전체화면
+============================================================ */
+function openModal(id){
+  $$('.modal').forEach(m => m.classList.remove('on'));
+  closeTip();
+  const m = $(id);
+  if (m) m.classList.add('on');
+}
+function closeModals(){ $$('.modal').forEach(m => m.classList.remove('on')); }
+function initRed(){
+  const list = $('#redList'); if (!list) return;
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.sig-item'); if (!b) return;
+    const on = b.getAttribute('aria-checked') === 'true';
+    b.setAttribute('aria-checked', on ? 'false' : 'true');
+    const n = $$('.sig-item[aria-checked="true"]', list).length;
+    const c = $('#redCount'); if (c){ c.textContent = n; c.classList.toggle('on', n > 0); }
+    const msg = $('#redMsg');
+    if (msg) msg.textContent = n > 0 ? '운동을 멈추고 병원 진료를 권장해요. 콜라색 소변·심한 부기라면 응급진료!' : '해당 항목이 없어도, 걱정되는 증상이 있으면 진료를 받아 보세요.';
+  });
+}
+function initModals(){
+  $('#btnMyth').addEventListener('click', () => openModal('#mMyth'));
+  $('#btnRed').addEventListener('click', () => openModal('#mRed'));
+  $('#btnInfo').addEventListener('click', () => openModal('#mInfo'));
+  $$('.modal').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) closeModals(); });
+    const x = m.querySelector('[data-close]');
+    if (x) x.addEventListener('click', closeModals);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeModals(); closeTip(); } });
+  const tf = $('#tabFiber'), tc = $('#tabCmp');
+  if (tf) tf.addEventListener('click', () => setStage('fiber'));
+  if (tc) tc.addEventListener('click', () => setStage('cmp'));
+  initRed();
+  initFullscreen();
+
+  let rz = 0;
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { applyLayout(); }, 120); });
+  const onMq = () => applyLayout();
+  [mqPortrait, window.matchMedia('(orientation:landscape) and (max-height:520px)')].forEach(mq => {
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+  });
+}
+function initFullscreen(){
+  const btn = $('#btnFull');
+  if (!btn) return;
+  const doc = document, root = doc.documentElement;
+  const fsEnabled = !!(doc.fullscreenEnabled || doc.webkitFullscreenEnabled);
+  const canReq = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  if (!fsEnabled || !canReq){ btn.style.display = 'none'; return; }
+  const fsEl = () => doc.fullscreenElement || doc.webkitFullscreenElement || null;
+  const icon = $('#btnFullIcon'), lbl = $('#btnFullLbl');
+  const sync = () => {
+    const on = !!fsEl();
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '전체화면 종료' : '전체화면');
+    btn.title = on ? '전체화면 종료' : '전체화면';
+    if (icon) icon.textContent = on ? '⤢' : '⛶';
+    if (lbl) lbl.textContent = on ? '축소' : '전체화면';
+  };
+  btn.addEventListener('click', () => {
+    try {
+      if (fsEl()){
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+        if (exit){ const r = exit.call(doc); if (r && r.catch) r.catch(() => {}); }
+      } else {
+        const req = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (req){ const r = req.call(root); if (r && r.catch) r.catch(() => {}); }
+      }
+    } catch (e) {}
+  });
+  doc.addEventListener('fullscreenchange', sync);
+  doc.addEventListener('webkitfullscreenchange', sync);
+  sync();
+}
+
+/* ============================================================
+   8. 매 프레임 장면 갱신
+============================================================ */
+const mbLacFill = $('#mbLacFill'), mbPainFill = $('#mbPainFill'), mbHealFill = $('#mbHealFill');
+const nerveEnds = $$('#nerveEnds .nb');
+function updateScene(t, dt){
+  /* 근원섬유 마디 늘어남·굵어짐 */
+  const w = 104 * cur.stretch;
+  if (Math.abs(w - MYO.w) > 0.04) layoutMyo(w);
+  const k = cur.thick;
+  fiberBodyEl.setAttribute('transform', 'translate(220 136) scale(' + (1 + (1 - k) * 0.4).toFixed(4) + ' ' + k.toFixed(4) + ') translate(-220 -136)');
+
+  /* 부기·온기·회복 발광 */
+  edemaEl.setAttribute('opacity', (clamp(cur.edema, 0, 1.2) * (0.88 + 0.12 * Math.sin(t * 1.7))).toFixed(3));
+  warmEl.setAttribute('opacity', (clamp(cur.warm, 0, 1) * (0.85 + 0.15 * Math.sin(t * 1.5))).toFixed(3));
+  const s2 = clamp((cur.heal - 62) / 34, 0, 1);
+  healEl.setAttribute('opacity', (s2 * (0.85 + 0.15 * Math.sin(t * 1.8))).toFixed(3));
+  healRimEl.setAttribute('opacity', (s2 * (0.55 + 0.3 * Math.sin(t * 2.2))).toFixed(3));
+  healRimEl.setAttribute('stroke-width', (2 + s2 * 1.2).toFixed(2));
+
+  /* 미세 손상 스크래치 */
+  const dmgF = clamp(cur.dmg / 55, 0, 1);
+  const hotK = clamp((cur.pain - 35) / 45, 0, 1);
+  MYO.cracks.forEach((o, i) => {
+    const breathe = 0.78 + 0.22 * Math.sin(t * 3.2 + i * 0.9);
+    o.c.setAttribute('opacity', (dmgF * (s2 > 0.5 ? 0.42 : 1) * breathe).toFixed(3));
+    o.c.setAttribute('stroke', s2 > 0.5 ? '#fde68a' : (hotK > 0.3 ? '#fff1f2' : '#fef3c7'));
+    o.c.setAttribute('stroke-width', (1.3 + dmgF * 0.5).toFixed(2));
+    o.h.setAttribute('opacity', (hotK * dmgF * (0.5 + 0.3 * Math.sin(t * 3.2 + i * 0.9))).toFixed(3));
+  });
+
+  /* 통증 펄스 링 + 신경 말단 */
+  const pf = clamp((cur.pain - 25) / 55, 0, 1);
+  PRG.forEach(o => {
+    const age = (t * 0.85 + o.k / 3 + o.ci * 0.17) % 1;
+    o.el.setAttribute('r', (2.5 + age * 15).toFixed(1));
+    o.el.setAttribute('opacity', (pf * (1 - age) * 0.85).toFixed(3));
+  });
+  const nk = clamp((cur.pain - 25) / 60, 0, 1);
+  const ncol = 'rgb(' + Math.round(lerp(253, 251, nk)) + ',' + Math.round(lerp(224, 113, nk)) + ',' + Math.round(lerp(71, 133, nk)) + ')';
+  nerveEnds.forEach(c => {
+    c.setAttribute('fill', ncol);
+    c.setAttribute('r', (2.3 + nk * 0.7 + (nk > 0.4 ? 0.3 * Math.sin(t * 5) : 0)).toFixed(2));
+  });
+
+  /* 적혈구 */
+  const flowSp = 1 + (cur.lactate > 40 ? 0.25 : 0) + cur.warm * 0.35;
+  RBC.forEach(r => {
+    r.x += dt * 24 * r.sp * flowSp;
+    if (r.x > 452) r.x -= 464;
+    r.g.setAttribute('transform', 'translate(' + r.x.toFixed(1) + ' ' + (r.y + Math.sin(t * 2.2 + r.sp * 9) * 0.5).toFixed(1) + ') rotate(' + r.rot + ')');
+  });
+
+  /* 젖산: 조직 → 벽 틈 → 혈관 → 씻겨 나감 */
+  const lacVis = clamp((cur.lactate - 8) / 58, 0, 1);
+  LACT.forEach((L, i) => {
+    L.p = (L.p + dt * (0.15 + 0.05 * flowSp)) % 1;
+    const pts = [[L.x0, L.y0], [296 + ((i % 3) - 1) * 6, 60], [298, 40], [452, 37.5]];
+    const pos = polyAt(pts, L.p);
+    const op = lacVis * clamp(L.p / 0.07, 0, 1) * clamp((1 - L.p) / 0.12, 0, 1);
+    L.g.setAttribute('opacity', op.toFixed(3));
+    L.g.setAttribute('transform', 'translate(' + pos[0].toFixed(1) + ' ' + pos[1].toFixed(1) + ') scale(' + (0.9 + 0.15 * Math.sin(t * 5 + i)).toFixed(2) + ')');
+  });
+
+  /* 백혈구: 혈관 → 유주 → 손상 부위 */
+  WBC.forEach((c, i) => {
+    const pc = clamp(cur.wbc * 1.5 - i * 0.09, 0, 1);
+    const op = clamp(pc * 12, 0, 1) * (1 - 0.6 * s2);
+    if (op <= 0.01){ c.g.setAttribute('opacity', '0'); return; }
+    const pos = polyAt(c.pts, pc);
+    const sq = (pos[1] > 45 && pos[1] < 60 && Math.abs(pos[0] - 297) < 12) ? 0.72 : 1;
+    c.g.setAttribute('opacity', op.toFixed(3));
+    c.g.setAttribute('transform', 'translate(' + pos[0].toFixed(1) + ' ' + pos[1].toFixed(1) + ') scale(' + sq.toFixed(2) + ' 1) rotate(' + (Math.sin(t * 2 + i) * 10).toFixed(1) + ')');
+  });
+
+  /* 수리 세포 */
+  REP.forEach((c, i) => {
+    const op = clamp(cur.wbc * 1.1 - 0.35, 0, 1) * (0.75 + 0.25 * Math.sin(t * 2.4 + i));
+    const a = c.ang + t * c.sp;
+    const x = 220 + Math.cos(a) * c.rad, y = 136 + Math.sin(a * 1.3) * 15;
+    c.g.setAttribute('opacity', op.toFixed(3));
+    c.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ((t * 40 * c.sp) % 360).toFixed(0) + ') scale(' + (0.9 + 0.12 * Math.sin(t * 3 + i)).toFixed(2) + ')');
+  });
+
+  /* 반짝임: 수리(손상 부위) → 초과회복(근섬유 전체) */
+  const sp1 = clamp(cur.wbc * 1.1 - 0.3, 0, 1) * (1 - s2);
+  SPK.forEach((p, i) => {
+    const op = Math.max(sp1 * (i < 9 ? 1 : 0), s2 * 0.95) * (0.5 + 0.5 * Math.sin(t * 4 + p.ph + i));
+    const x = lerp(p.ax, p.bx, s2), y = lerp(p.ay, p.by, s2);
+    p.g.setAttribute('opacity', clamp(op, 0, 1).toFixed(3));
+    p.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (0.7 + 0.5 * s2).toFixed(2) + ') rotate(' + ((t * 50 + i * 20) % 360).toFixed(0) + ')');
+  });
+
+  /* 위성세포 */
+  SAT.forEach(s => {
+    const op = clamp(0.24 + cur.sat * 0.76, 0, 1);
+    s.g.setAttribute('opacity', op.toFixed(3));
+    s.g.setAttribute('transform', 'translate(' + s.x + ' ' + s.y + ') rotate(' + s.rot + ') scale(' + (1 + 0.1 * cur.sat * Math.sin(t * 3 + s.ph)).toFixed(2) + ')');
+  });
+
+  /* 미니 바 */
+  mbLacFill.style.width = clamp(cur.lactate, 0, 100).toFixed(1) + '%';
+  mbPainFill.style.width = clamp(cur.pain, 0, 100).toFixed(1) + '%';
+  mbHealFill.style.width = clamp(cur.heal, 0, 100).toFixed(1) + '%';
+}
+
+/* ============================================================
+   9. 루프 · 시작
+============================================================ */
+let lastT = 0, T0 = 0;
+function loop(now){
+  if (!lastT) lastT = now;
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+  lastT = now;
+  const t = (now - T0) / 1000;
+  const k = 1 - Math.exp(-dt * 4.2);
+  for (const key in target) cur[key] += (target[key] - cur[key]) * k;
+  updateScene(t, dt);
+  requestAnimationFrame(loop);
+}
+function init(){
+  buildControls();
+  buildMyo();
+  buildParticles();
+  initModals();
+  initTip();
+  applyLayout();
+  target = computePhys(state.phase, state.treat);
+  cur = Object.assign({}, target);
+  render();
+  setTimeout(() => { layoutChips(); sizeCaption(); fitVerdict(); }, 60);
+  T0 = performance.now(); lastT = 0;
+  requestAnimationFrame(loop);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+</body>
+</html>
