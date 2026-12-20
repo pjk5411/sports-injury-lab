@@ -64,6 +64,8 @@
   .hbtn.warn:hover{background:#2b210c;border-color:#8a6418}
   .hbtn.sci{border-color:#1f6f86;background:#0b2430;color:#a5f3fc}
   .hbtn.sci:hover{background:#103241;border-color:#2b8aa6}
+  .hbtn.full[aria-pressed="true"]{border-color:#38bdf8;background:linear-gradient(180deg,#12395c,#0b1e34);color:#e0f2fe;box-shadow:inset 0 0 0 1px rgba(56,189,248,.35),0 0 8px rgba(14,165,233,.22)}
+  .hbtn.full[aria-pressed="true"]:hover{background:linear-gradient(180deg,#16456e,#0d253f);border-color:#7dd3fc}
   .hbtn .hs{display:none}
 
 
@@ -72,6 +74,7 @@
     .hnote{display:none}
     .hbtn .hf{display:none}
     .hbtn .hs{display:inline}
+    .hbtn.full .hl{display:none}
     .hbtn{padding:0 clamp(6px,.8vw,9px);font-size:clamp(9px,1.2vh,11px);gap:3px}
     .brand{min-width:0;overflow:hidden}
     .brand .bt{overflow:hidden;text-overflow:ellipsis;max-width:34vw}
@@ -441,17 +444,18 @@
     .tilt-hint{font-size:9px}
   }
   @media (max-width:430px){
-    .hd{padding:0 7px;gap:4px}
+    .hd{padding:0 6px;gap:3px}
     .brand{gap:4px}
     .brand .bi{font-size:13px}
     .brand .bt{font-size:12.4px}
-    .hbtn{padding:0 6px;font-size:9.8px;gap:2px}
+    .hbtn{padding:0 5px;font-size:9.8px;gap:2px}
     #btnCmp .hi,#btnSig .hi{display:none}
   }
   @media (orientation:portrait) and (max-width:375px){
-    .hd{padding:0 7px;gap:4px}
-    .brand .bt{font-size:12.6px}
-    .hbtn{padding:0 7px;font-size:9.9px}
+    .hd{padding:0 5px;gap:3px}
+    .brand .bt{font-size:12px}
+    .hbtn{padding:0 4px;font-size:9.4px;gap:2px}
+    #btnFull{padding:0 4px}
     #btnCmp .hi,#btnSig .hi{display:none}
     .phasebanner{font-size:10.2px}
   }
@@ -466,6 +470,7 @@
     <button class="hbtn sci" type="button" id="btnSci"><span class="hi">🔬</span>과학 원리</button>
     <button class="hbtn" type="button" id="btnCmp"><span class="hi">🩺</span><span class="hf">인대 vs 힘줄</span><span class="hs">인대vs힘줄</span></button>
     <button class="hbtn" type="button" id="btnSig"><span class="hi">🏥</span><span class="hf">병원 참고 신호</span><span class="hs">병원 신호</span></button>
+    <button class="hbtn full" type="button" id="btnFull" aria-label="전체화면" aria-pressed="false" title="전체화면"><span class="hi" id="btnFullIcon">⛶</span><span class="hl" id="btnFullLbl">전체화면</span></button>
     <button class="hbtn warn" type="button" id="btnInfo" aria-label="참고 안내"><span class="hi">ⓘ</span><span class="hl">참고 안내</span></button>
   </header>
 
@@ -2180,6 +2185,8 @@ function initModals(){
   if (ta) ta.addEventListener('click', () => setStage('anat'));
   if (tv) tv.addEventListener('click', () => setStage('vess'));
 
+  initFullscreen();
+
   let rz = 0;
   window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { applyLayout(); fitVerdict(); }, 120); });
   if (window.matchMedia){
@@ -2187,6 +2194,52 @@ function initModals(){
     const onMq = () => applyLayout();
     if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
   }
+}
+
+/* ============================================================
+   11-b. 전체화면 토글 (Fullscreen API)
+============================================================ */
+function initFullscreen(){
+  const btn = $('#btnFull');
+  if (!btn) return;
+  const doc = document;
+  const root = doc.documentElement;
+  const fsEnabled = !!(doc.fullscreenEnabled || doc.webkitFullscreenEnabled);
+  const canReq = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  if (!fsEnabled || !canReq){
+    btn.style.display = 'none';
+    return;
+  }
+  const fsEl = () => doc.fullscreenElement || doc.webkitFullscreenElement || null;
+  const icon = $('#btnFullIcon'), lbl = $('#btnFullLbl');
+  const sync = () => {
+    const on = !!fsEl();
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '전체화면 종료' : '전체화면');
+    btn.title = on ? '전체화면 종료' : '전체화면';
+    if (icon) icon.textContent = on ? '⤢' : '⛶';
+    if (lbl) lbl.textContent = on ? '축소' : '전체화면';
+  };
+  btn.addEventListener('click', () => {
+    try {
+      if (fsEl()){
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+        if (exit){
+          const r = exit.call(doc);
+          if (r && r.catch) r.catch(() => {});
+        }
+      } else {
+        const req = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (req){
+          const r = req.call(root);
+          if (r && r.catch) r.catch(() => {});
+        }
+      }
+    } catch (e) {}
+  });
+  doc.addEventListener('fullscreenchange', sync);
+  doc.addEventListener('webkitfullscreenchange', sync);
+  sync();
 }
 
 /* ============================================================
